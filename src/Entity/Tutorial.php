@@ -38,12 +38,12 @@ class Tutorial
     private bool $visible = true;
 
     #[ORM\OneToMany(mappedBy: 'tutorial', targetEntity: Step::class)]
-    #[ORM\OrderBy(['weight' => 'ASC'])]
+    #[ORM\OrderBy(['weight' => \SortDirection::Ascending])]
     private Collection $steps;
 
     public function __construct()
     {
-        $this->createdOn = new \DateTime();
+        $this->createdOn = new \DateTimeImmutable();
         $this->steps = new ArrayCollection();
     }
 

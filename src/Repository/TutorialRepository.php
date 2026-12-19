@@ -24,7 +24,7 @@ final class TutorialRepository extends ServiceEntityRepository
             ->innerJoin('t.category', 'c')
             ->where('c.id = :category')
             ->setParameter('category', $category->getId())
-            ->orderBy('t.name', 'ASC');
+            ->orderBy('t.name', \SortDirection::Ascending);
 
         if (!$this->authorizationChecker->isGranted('ROLE_SUPER_ADMIN')) {
             $qb->andWhere('t.visible = 1');
@@ -38,7 +38,7 @@ final class TutorialRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('t')
             ->where('t.name LIKE :query')
             ->setParameter('query', '%' . $query . '%')
-            ->orderBy('t.name', 'ASC');
+            ->orderBy('t.name', \SortDirection::Ascending);
 
         if (!$this->authorizationChecker->isGranted('ROLE_SUPER_ADMIN')) {
             $qb->andWhere('t.visible = 1');

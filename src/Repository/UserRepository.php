@@ -29,14 +29,14 @@ final class UserRepository extends ServiceEntityRepository implements PasswordUp
         }
 
         $user->setPassword($newHashedPassword);
-        $this->_em->persist($user);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($user);
+        $this->getEntityManager()->flush();
     }
 
     public function findAll(): array
     {
         return $this->createQueryBuilder('u')
-            ->orderBy('u.username', 'ASC')
+            ->orderBy('u.username', \SortDirection::Ascending)
             ->getQuery()->getResult();
     }
 

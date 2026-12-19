@@ -2,7 +2,9 @@
 /.env.local
 /.env.local.php
 /.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
+/config/secrets/*/*.decrypt.private.php
+!/config/secrets/dev/dev.decrypt.private.php
+!/config/secrets/test/test.decrypt.private.php
 /public/bundles/
 /var/
 /vendor/
@@ -14,11 +16,6 @@
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
-
-###> symfony/phpunit-bridge ###
-.phpunit.result.cache
-/phpunit.xml
-###< symfony/phpunit-bridge ###
 ###> leapt/core-bundle ###
 /public/uploads/
 ###< leapt/core-bundle ###
@@ -28,5 +25,5 @@ yarn-error.log
 
 ###> phpunit/phpunit ###
 /phpunit.xml
-.phpunit.result.cache
+/.phpunit.cache/
 ###< phpunit/phpunit ###

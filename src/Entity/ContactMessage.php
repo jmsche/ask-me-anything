@@ -35,7 +35,7 @@ class ContactMessage
 
     public function __construct()
     {
-        $this->createdOn = new \DateTime();
+        $this->createdOn = new \DateTimeImmutable();
     }
 
     public function getAuthor(): ?string

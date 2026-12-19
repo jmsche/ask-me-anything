@@ -9,10 +9,10 @@ use Doctrine\ORM\Mapping as ORM;
 
 trait CreatedOnTrait
 {
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private \DateTime $createdOn;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private \DateTimeImmutable $createdOn;
 
-    public function getCreatedOn(): \DateTime
+    public function getCreatedOn(): \DateTimeImmutable
     {
         return $this->createdOn;
     }

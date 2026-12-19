@@ -22,7 +22,7 @@ final class LogRepository extends ServiceEntityRepository
     public function findAll(): array
     {
         return $this->createQueryBuilder('l')
-            ->orderBy('l.id', 'DESC')
+            ->orderBy('l.id', \SortDirection::Descending)
             ->getQuery()->getResult();
     }
 

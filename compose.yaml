@@ -1,11 +1,20 @@
-version: '3'
-
 services:
     database:
-        image: mariadb:10.5
-        restart: always
+        image: mariadb:11.8.9
+        restart: unless-stopped
         environment:
             MARIADB_ROOT_PASSWORD: root
             MARIADB_DATABASE: ask_me_anything
+        healthcheck:
+            test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
         ports:
             - 3306
+        volumes:
+            - database_data:/var/lib/mysql:rw
+
+volumes:
+    database_data:

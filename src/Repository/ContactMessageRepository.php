@@ -18,7 +18,7 @@ final class ContactMessageRepository extends ServiceEntityRepository
     public function findAll(): array
     {
         return $this->createQueryBuilder('c')
-            ->orderBy('c.createdOn', 'DESC')
+            ->orderBy('c.createdOn', \SortDirection::Descending)
             ->getQuery()->getResult();
     }
 

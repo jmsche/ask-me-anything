@@ -6,6 +6,8 @@ namespace App\Twig\Extension;
 
 use App\Model\ScannedDevice;
 use DeviceDetector\DeviceDetector;
+use Symfony\Component\DependencyInjection\Attribute\Target;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Contracts\Cache\CacheInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -14,6 +16,7 @@ final class DeviceExtension extends AbstractExtension
 {
     public function __construct(
         private readonly DeviceDetector $deviceDetector,
+        #[Target('device_detector.cache')]
         private readonly CacheInterface $deviceDetectorCache,
     ) {}
 
@@ -26,7 +29,7 @@ final class DeviceExtension extends AbstractExtension
 
     public function getUserAgentInfo(string $userAgent): ScannedDevice
     {
-        return $this->deviceDetectorCache->get('device_detector_' . $userAgent, function () use ($userAgent): ScannedDevice {
+        return $this->deviceDetectorCache->get('device_detector_' . new AsciiSlugger()->slug($userAgent), function () use ($userAgent): ScannedDevice {
             $this->deviceDetector->setUserAgent($userAgent);
             $this->deviceDetector->parse();
 

@@ -32,7 +32,7 @@ final class TutorialType extends AbstractType
                 'placeholder'   => '',
                 'query_builder' => static function (EntityRepository $er) {
                     return $er->createQueryBuilder('c')
-                        ->orderBy('c.weight', 'ASC');
+                        ->orderBy('c.weight', \SortDirection::Ascending);
                 },
             ])
         ;

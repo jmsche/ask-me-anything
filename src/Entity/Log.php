@@ -29,7 +29,7 @@ class Log
 
     public function __construct(?string $ipAddress, ?string $userAgent, string $url, string $label)
     {
-        $this->createdOn = new \DateTime();
+        $this->createdOn = new \DateTimeImmutable();
         $this->ipAddress = $ipAddress;
         $this->userAgent = $userAgent;
         $this->url = $url;

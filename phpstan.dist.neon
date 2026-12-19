@@ -1,0 +1,27 @@
+includes:
+    - vendor/phpstan/phpstan/conf/bleedingEdge.neon
+
+parameters:
+    bootstrapFiles:
+        - vendor/symplify/easy-coding-standard/vendor/autoload.php
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
+    ignoreErrors:
+        -
+            identifier: doctrine.associationType
+        -
+            identifier: doctrine.columnType
+    paths:
+        - bin/console
+        - config
+        - database/migrations
+        - public/index.php
+        - src
+        - tests
+        - ecs.php
+    excludePaths:
+        - config/reference.php
+    level: 1
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    tmpDir: var/phpstan-cache
