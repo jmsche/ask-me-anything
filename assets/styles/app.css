@@ -1,0 +1,18 @@
+:root {
+    /* Font Awesome 7 icons are fixed-width by default: restore the v6 behaviour (opt in with .fa-fw) */
+    --fa-width: auto;
+}
+
+.navbar + .container {
+    margin-top: 80px;
+}
+
+.tutorial-big-badges {
+    font-size: 20px;
+}
+
+.step-view img {
+    /* biome-ignore lint/complexity/noImportantStyles: override inline sizes from tutorial content */
+    max-width: 100% !important;
+    height: auto;
+}

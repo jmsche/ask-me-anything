@@ -57,8 +57,5 @@ jobs:
           bin/console doctrine:schema:validate
           bin/console hautelook:fixtures:load --no-interaction --no-bundles
 
-      - name: Compile assets
-        run: bin/console asset-map:compile
-
       - name: Run PHPUnit
         run: vendor/bin/phpunit

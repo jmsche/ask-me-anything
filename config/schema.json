@@ -10591,117 +10591,6 @@
                 },
                 "additionalProperties": false
             },
-            "symfonycasts_sass": {
-                "$ref": "#/$defs/types/object_null_or_true",
-                "properties": {
-                    "root_sass": {
-                        "$ref": "#/$defs/types/variable",
-                        "default": [
-                            "%kernel.project_dir%/assets/styles/app.scss"
-                        ],
-                        "description": "Path to your Sass root file"
-                    },
-                    "binary": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": null,
-                        "description": "The Sass binary to use"
-                    },
-                    "search_for_binary": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": true,
-                        "description": "Whether to search for the Sass binary in the system PATH"
-                    },
-                    "sass_options": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "properties": {
-                            "style": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            "compressed",
-                                            "expanded"
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": "expanded",
-                                "description": "The style of the generated CSS: compressed or expanded."
-                            },
-                            "charset": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": "Whether to include the charset declaration in the generated Sass."
-                            },
-                            "error_css": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": "Emit a CSS file when an error occurs."
-                            },
-                            "source_map": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": true,
-                                "description": "Whether to generate source maps."
-                            },
-                            "embed_sources": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": "Embed source file contents in source maps."
-                            },
-                            "embed_source_map": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": "%kernel.debug%",
-                                "description": "Embed source map contents in CSS."
-                            },
-                            "load_path": {
-                                "anyOf": [
-                                    {
-                                        "$ref": "#/$defs/types/array_null_or_true",
-                                        "items": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/object_null_or_true",
-                                        "additionalProperties": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    }
-                                ],
-                                "description": "Additional load paths"
-                            },
-                            "quiet": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": "Don't print warnings."
-                            },
-                            "quiet_deps": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": " Don't print compiler warnings from dependencies."
-                            },
-                            "stop_on_error": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": "Don't compile more files once an error is encountered."
-                            },
-                            "trace": {
-                                "$ref": "#/$defs/types/boolean",
-                                "description": "Print full Dart stack traces for exceptions."
-                            }
-                        },
-                        "additionalProperties": false,
-                        "default": {
-                            "style": "expanded",
-                            "source_map": true,
-                            "embed_source_map": "%kernel.debug%",
-                            "load_path": []
-                        }
-                    },
-                    "embed_sourcemap": {
-                        "$ref": "#/$defs/types/boolean_null",
-                        "default": null,
-                        "deprecated": true,
-                        "description": "Deprecated since symfonycast/sass-bundle 0.4: Option \"embed_sourcemap\" at \"symfonycasts_sass.embed_sourcemap\" is deprecated. Use \"sass_options.embed_source_map\" instead\"."
-                    }
-                },
-                "additionalProperties": false
-            },
             "translation": {
                 "anyOf": [
                     {
@@ -11916,9 +11805,6 @@
         "stimulus": {
             "$ref": "#/$defs/nodes/stimulus"
         },
-        "symfonycasts_sass": {
-            "$ref": "#/$defs/nodes/symfonycasts_sass"
-        },
         "translation": {
             "$ref": "#/$defs/nodes/translation"
         },
@@ -12002,9 +11888,6 @@
                 "services": true,
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
-                },
-                "symfonycasts_sass": {
-                    "$ref": "#/$defs/nodes/symfonycasts_sass"
                 },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
@@ -12093,9 +11976,6 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
-                "symfonycasts_sass": {
-                    "$ref": "#/$defs/nodes/symfonycasts_sass"
-                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -12169,9 +12049,6 @@
                 },
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
-                },
-                "symfonycasts_sass": {
-                    "$ref": "#/$defs/nodes/symfonycasts_sass"
                 },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
