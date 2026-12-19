@@ -51,11 +51,14 @@ jobs:
 
       - name: Load Doctrine fixtures
         run: |
-            bin/console doctrine:database:create --if-not-exists
-            bin/console doctrine:schema:drop --force
-            bin/console doctrine:schema:create
-            bin/console doctrine:schema:validate
-            bin/console hautelook:fixtures:load --no-interaction --no-bundles
+          bin/console doctrine:database:create --if-not-exists
+          bin/console doctrine:schema:drop --force
+          bin/console doctrine:schema:create
+          bin/console doctrine:schema:validate
+          bin/console hautelook:fixtures:load --no-interaction --no-bundles
+
+      - name: Compile assets
+        run: bin/console asset-map:compile
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit
