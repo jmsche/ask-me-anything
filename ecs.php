@@ -53,6 +53,7 @@ return ECSConfig::configure()
         __DIR__ . '/config/bundles.php',
         __DIR__ . '/config/preload.php',
         __DIR__ . '/config/reference.php',
+        __DIR__ . '/importmap.php',
     ])
     ->withRootFiles()
     ->withCache('var/ecs-cache')

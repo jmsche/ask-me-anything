@@ -37,7 +37,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type ArgumentsType = list<mixed>|array<string, mixed>
  * @psalm-type CallType = array<string, ArgumentsType>|array{0:string, 1?:ArgumentsType, 2?:bool}|array{method:string, arguments?:ArgumentsType, returns_clone?:bool}
  * @psalm-type TagsType = list<string|array<string, array<string, mixed>>> // arrays inside the list must have only one element, with the tag name as the key
- * @psalm-type CallbackType = string|array{0:string|ReferenceConfigurator,1:string}|\Closure|ReferenceConfigurator|ExpressionConfigurator
+ * @psalm-type CallbackType = string|array{0:string|ReferenceConfigurator,1:string}|\Closure|ReferenceConfigurator
  * @psalm-type DeprecationType = array{package: string, version: string, message?: string}
  * @psalm-type DefaultsType = array{
  *     public?: bool,
@@ -1747,49 +1747,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     }>,
  *     role_hierarchy?: array<Param|string|list<scalar|Param|null>>,
  * }
- * @psalm-type FosCkEditorConfig = array{
- *     enable?: bool|Param, // Default: true
- *     async?: bool|Param, // Default: false
- *     auto_inline?: bool|Param, // Default: true
- *     inline?: bool|Param, // Default: false
- *     autoload?: bool|Param, // Default: true
- *     jquery?: bool|Param, // Default: false
- *     require_js?: bool|Param, // Default: false
- *     input_sync?: bool|Param, // Default: false
- *     base_path?: scalar|Param|null, // Default: "bundles/fosckeditor/"
- *     js_path?: scalar|Param|null, // Default: "bundles/fosckeditor/ckeditor.js"
- *     jquery_path?: scalar|Param|null, // Default: "bundles/fosckeditor/adapters/jquery.js"
- *     default_config?: scalar|Param|null, // Default: null
- *     configs?: array<array<mixed>>,
- *     plugins?: array<array{ // Default: []
- *         path?: scalar|Param|null,
- *         filename?: scalar|Param|null,
- *     }>,
- *     styles?: array<list<array{ // Default: []
- *         name?: scalar|Param|null,
- *         type?: scalar|Param|null,
- *         widget?: scalar|Param|null,
- *         element?: mixed,
- *         styles?: array<scalar|Param|null>,
- *         attributes?: array<scalar|Param|null>,
- *     }>>,
- *     templates?: array<array{ // Default: []
- *         imagesPath?: scalar|Param|null,
- *         templates?: list<array{ // Default: []
- *             title?: scalar|Param|null,
- *             image?: scalar|Param|null,
- *             description?: scalar|Param|null,
- *             html?: scalar|Param|null,
- *             template?: scalar|Param|null,
- *             template_parameters?: array<scalar|Param|null>,
- *         }>,
- *     }>,
- *     filebrowsers?: array<scalar|Param|null>,
- *     toolbars?: array{
- *         configs?: array<list<mixed>>,
- *         items?: array<list<mixed>>,
- *     },
- * }
  * @psalm-type StimulusConfig = array{
  *     controller_paths?: list<scalar|Param|null>,
  *     controllers_json?: scalar|Param|null, // Default: "%kernel.project_dir%/assets/controllers.json"
@@ -1836,7 +1793,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     twig_extra?: TwigExtraConfig,
  *     leapt_core?: LeaptCoreConfig,
  *     security?: SecurityConfig,
- *     fos_ck_editor?: FosCkEditorConfig,
  *     stimulus?: StimulusConfig,
  *     symfonycasts_sass?: SymfonycastsSassConfig,
  *     "when@dev"?: array{
@@ -1867,7 +1823,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         hautelook_alice?: HautelookAliceConfig,
  *         leapt_core?: LeaptCoreConfig,
  *         security?: SecurityConfig,
- *         fos_ck_editor?: FosCkEditorConfig,
  *         stimulus?: StimulusConfig,
  *         symfonycasts_sass?: SymfonycastsSassConfig,
  *     },
@@ -1894,7 +1849,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         leapt_core?: LeaptCoreConfig,
  *         security?: SecurityConfig,
- *         fos_ck_editor?: FosCkEditorConfig,
  *         stimulus?: StimulusConfig,
  *         symfonycasts_sass?: SymfonycastsSassConfig,
  *     },
@@ -1926,7 +1880,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         hautelook_alice?: HautelookAliceConfig,
  *         leapt_core?: LeaptCoreConfig,
  *         security?: SecurityConfig,
- *         fos_ck_editor?: FosCkEditorConfig,
  *         stimulus?: StimulusConfig,
  *         symfonycasts_sass?: SymfonycastsSassConfig,
  *     },

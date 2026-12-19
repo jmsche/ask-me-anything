@@ -2675,287 +2675,6 @@
                 },
                 "additionalProperties": false
             },
-            "fos_ck_editor": {
-                "$ref": "#/$defs/types/object_null_or_true",
-                "properties": {
-                    "enable": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": true
-                    },
-                    "async": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "auto_inline": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": true
-                    },
-                    "inline": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "autoload": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": true
-                    },
-                    "jquery": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "require_js": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "input_sync": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "base_path": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": "bundles/fosckeditor/"
-                    },
-                    "js_path": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": "bundles/fosckeditor/ckeditor.js"
-                    },
-                    "jquery_path": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": "bundles/fosckeditor/adapters/jquery.js"
-                    },
-                    "default_config": {
-                        "$ref": "#/$defs/types/scalar",
-                        "default": null
-                    },
-                    "configs": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "$ref": "#/$defs/types/object_null_or_true",
-                            "additionalProperties": {
-                                "$ref": "#/$defs/types/variable"
-                            }
-                        }
-                    },
-                    "plugins": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "$ref": "#/$defs/types/object_null_or_true",
-                            "properties": {
-                                "path": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "filename": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            },
-                            "additionalProperties": false
-                        }
-                    },
-                    "styles": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "anyOf": [
-                                {
-                                    "$ref": "#/$defs/types/array_null_or_true",
-                                    "items": {
-                                        "$ref": "#/$defs/types/object_null_or_true",
-                                        "properties": {
-                                            "name": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            },
-                                            "type": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            },
-                                            "widget": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            },
-                                            "element": {
-                                                "$ref": "#/$defs/types/variable"
-                                            },
-                                            "styles": {
-                                                "$ref": "#/$defs/types/object_null_or_true",
-                                                "additionalProperties": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                }
-                                            },
-                                            "attributes": {
-                                                "$ref": "#/$defs/types/object_null_or_true",
-                                                "additionalProperties": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                }
-                                            }
-                                        },
-                                        "additionalProperties": false
-                                    }
-                                },
-                                {
-                                    "$ref": "#/$defs/types/object_null_or_true",
-                                    "additionalProperties": {
-                                        "$ref": "#/$defs/types/object_null_or_true",
-                                        "properties": {
-                                            "name": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            },
-                                            "type": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            },
-                                            "widget": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            },
-                                            "element": {
-                                                "$ref": "#/$defs/types/variable"
-                                            },
-                                            "styles": {
-                                                "$ref": "#/$defs/types/object_null_or_true",
-                                                "additionalProperties": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                }
-                                            },
-                                            "attributes": {
-                                                "$ref": "#/$defs/types/object_null_or_true",
-                                                "additionalProperties": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                }
-                                            }
-                                        },
-                                        "additionalProperties": false
-                                    }
-                                }
-                            ]
-                        }
-                    },
-                    "templates": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "$ref": "#/$defs/types/object_null_or_true",
-                            "properties": {
-                                "imagesPath": {
-                                    "$ref": "#/$defs/types/scalar"
-                                },
-                                "templates": {
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/types/array_null_or_true",
-                                            "items": {
-                                                "$ref": "#/$defs/types/object_null_or_true",
-                                                "properties": {
-                                                    "title": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "image": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "description": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "html": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "template": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "template_parameters": {
-                                                        "$ref": "#/$defs/types/object_null_or_true",
-                                                        "additionalProperties": {
-                                                            "$ref": "#/$defs/types/scalar"
-                                                        }
-                                                    }
-                                                },
-                                                "additionalProperties": false
-                                            }
-                                        },
-                                        {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "additionalProperties": {
-                                                "$ref": "#/$defs/types/object_null_or_true",
-                                                "properties": {
-                                                    "title": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "image": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "description": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "html": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "template": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "template_parameters": {
-                                                        "$ref": "#/$defs/types/object_null_or_true",
-                                                        "additionalProperties": {
-                                                            "$ref": "#/$defs/types/scalar"
-                                                        }
-                                                    }
-                                                },
-                                                "additionalProperties": false
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            "additionalProperties": false
-                        }
-                    },
-                    "filebrowsers": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "$ref": "#/$defs/types/scalar"
-                        }
-                    },
-                    "toolbars": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "properties": {
-                            "configs": {
-                                "$ref": "#/$defs/types/object_null_or_true",
-                                "additionalProperties": {
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/types/array_null_or_true",
-                                            "items": {
-                                                "$ref": "#/$defs/types/variable"
-                                            }
-                                        },
-                                        {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "additionalProperties": {
-                                                "$ref": "#/$defs/types/variable"
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            "items": {
-                                "$ref": "#/$defs/types/object_null_or_true",
-                                "additionalProperties": {
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/types/array_null_or_true",
-                                            "items": {
-                                                "$ref": "#/$defs/types/variable"
-                                            }
-                                        },
-                                        {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "additionalProperties": {
-                                                "$ref": "#/$defs/types/variable"
-                                            }
-                                        }
-                                    ]
-                                }
-                            }
-                        },
-                        "additionalProperties": false,
-                        "default": {
-                            "configs": [],
-                            "items": []
-                        }
-                    }
-                },
-                "additionalProperties": false
-            },
             "framework": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -12086,9 +11805,6 @@
         "doctrine_migrations": {
             "$ref": "#/$defs/nodes/doctrine_migrations"
         },
-        "fos_ck_editor": {
-            "$ref": "#/$defs/nodes/fos_ck_editor"
-        },
         "framework": {
             "$ref": "#/$defs/nodes/framework"
         },
@@ -12160,9 +11876,6 @@
                 },
                 "fidry_alice_data_fixtures": {
                     "$ref": "#/$defs/nodes/fidry_alice_data_fixtures"
-                },
-                "fos_ck_editor": {
-                    "$ref": "#/$defs/nodes/fos_ck_editor"
                 },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
@@ -12251,9 +11964,6 @@
                 "fidry_alice_data_fixtures": {
                     "$ref": "#/$defs/nodes/fidry_alice_data_fixtures"
                 },
-                "fos_ck_editor": {
-                    "$ref": "#/$defs/nodes/fos_ck_editor"
-                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -12336,9 +12046,6 @@
                 },
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
-                },
-                "fos_ck_editor": {
-                    "$ref": "#/$defs/nodes/fos_ck_editor"
                 },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
