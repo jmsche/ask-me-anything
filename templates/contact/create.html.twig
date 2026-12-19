@@ -4,9 +4,9 @@
 
     <h1 class="mb-4">{{ 'contact.create.title'|trans }}</h1>
 
-    {{ form_start(form, { 'attr': { 'novalidate': 'novalidate' } }) }}
+    {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
         {{ form_row(form.author) }}
-        {{ form_row(form.content, { 'attr': { 'rows': 12 } }) }}
+        {{ form_row(form.content, { attr: { rows: 12 } }) }}
         {{ form_row(form.recaptcha) }}
 
         <p>

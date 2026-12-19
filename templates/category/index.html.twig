@@ -29,11 +29,11 @@
                         <td>{{ category.weight }}</td>
                         <td class="text-right">
                             <div class="btn-group btn-group-sm" role="group">
-                                <a href="{{ path('app_category_update', { 'id': category.id }) }}" class="btn btn-secondary">
+                                <a href="{{ path('app_category_update', { id: category.id }) }}" class="btn btn-secondary">
                                     <i class="fas fa-fw fa-pencil-alt"></i>
                                     {{ 'datalist.actions.update'|trans }}
                                 </a>
-                                <a href="{{ path('app_category_delete', { 'id': category.id }) }}" class="btn btn-danger" data-bootstrap="modal">
+                                <a href="{{ path('app_category_delete', { id: category.id }) }}" class="btn btn-danger" data-bootstrap="modal">
                                     <i class="fas fa-fw fa-trash"></i>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </a>

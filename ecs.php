@@ -48,6 +48,7 @@ return ECSConfig::configure()
         __DIR__ . '/public/index.php',
         __DIR__ . '/src',
         __DIR__ . '/tests',
+        __DIR__ . '/.twig-cs-fixer.php',
     ])
     ->withSkip([
         __DIR__ . '/config/bundles.php',

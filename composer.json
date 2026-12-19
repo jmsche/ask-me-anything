@@ -6,6 +6,7 @@
     "require": {
         "php": "^8.6",
         "ext-ctype": "*",
+        "ext-excimer": "*",
         "ext-iconv": "*",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
@@ -39,6 +40,7 @@
     },
     "require-dev": {
         "hautelook/alice-bundle": "^2.13.0",
+        "kocal/biome-js-bundle": "^2.1.2",
         "phpstan/extension-installer": "^1.4.4",
         "phpstan/phpstan": "^2.4.0",
         "phpstan/phpstan-deprecation-rules": "^2.0.7",
@@ -53,7 +55,8 @@
         "symfony/stopwatch": "8.2.*",
         "symfony/var-dumper": "8.2.*",
         "symfony/web-profiler-bundle": "8.2.*",
-        "symplify/easy-coding-standard": "^13.3.27"
+        "symplify/easy-coding-standard": "^13.3.27",
+        "vincentlanglet/twig-cs-fixer": "^4.2.0"
     },
     "config": {
         "optimize-autoloader": true,
@@ -80,7 +83,17 @@
     "replace": {
         "paragonie/random_compat": "2.*",
         "symfony/polyfill-ctype": "*",
-        "symfony/polyfill-iconv": "*"
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*",
+        "symfony/polyfill-php85": "*",
+        "symfony/polyfill-php86": "*"
     },
     "scripts": {
         "auto-scripts": {
@@ -93,19 +106,7 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ],
-        "ci": [
-            "bin/console doctrine:schema:validate --ansi",
-            "@phpcpd",
-            "@cs:dry",
-            "@phpstan",
-            "bin/console lint:twig templates --ansi",
-            "bin/console lint:yaml config database/fixtures translations --ansi"
-        ],
-        "cs:dry": "vendor/bin/ecs --ansi",
-        "cs:fix": "vendor/bin/ecs --fix --ansi",
-        "phpcpd": "phpcpd src tests",
-        "phpstan": "vendor/bin/phpstan analyse --ansi"
+        ]
     },
     "conflict": {
         "symfony/symfony": "*"

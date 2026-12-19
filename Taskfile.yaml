@@ -11,8 +11,7 @@ tasks:
 
     composer:
         desc: Install PHP vendors
-        cmds:
-            - symfony composer install
+        cmd: symfony composer install
         sources:
             - composer.lock
         generates:
@@ -20,12 +19,11 @@ tasks:
 
     recipes:
         desc: Synchronize recipes for Symfony Flex
-        cmds:
-            - symfony composer symfony:recipes:update
+        cmd: symfony composer symfony:recipes:update
 
     start:
         desc: Start Symfony server
-        cmd: symfony serve
+        cmd: symfony serve --open
 
     stop:
         desc: Stop Symfony server
@@ -48,7 +46,16 @@ tasks:
     lint:
         desc: Check code style, static analysis...
         cmds:
-            - symfony composer ci
+            - symfony console doctrine:schema:validate
+            - symfony php vendor/bin/ecs
+            - symfony php vendor/bin/twig-cs-fixer lint
+            - symfony console biomejs:download --silent
+            - bin/biome check
+            - task: phpstan
+            - symfony console lint:twig templates
+            - symfony console lint:yaml config translations
+            - symfony composer audit
+            - symfony lsp:check
 
     ci:
         desc: Run lint & tests
@@ -59,4 +66,14 @@ tasks:
     cs-fix:
         desc: Fix code style
         cmds:
-            - symfony composer cs:fix
+            - symfony php vendor/bin/ecs --fix
+            - symfony php vendor/bin/twig-cs-fixer lint --fix
+            - bin/biome check --write --unsafe
+
+    phpstan:
+        desc: Run PHPStan analysis
+        cmd: symfony php vendor/bin/phpstan analyze
+
+    phpstan-baseline:
+        desc: Generate baseline for PHPStan
+        cmd: symfony php vendor/bin/phpstan analyze --generate-baseline --allow-empty-baseline

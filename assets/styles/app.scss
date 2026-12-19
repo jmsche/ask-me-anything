@@ -1,7 +1,7 @@
 $enable-responsive-font-sizes: true;
 $custom-file-text: (
-  en: "Browse",
-  fr: "Parcourir",
+    en: "Browse",
+    fr: "Parcourir",
 );
 // Relative to this file, so AssetMapper can resolve the fonts installed with Composer
 $fa-font-path: "../../vendor/fortawesome/font-awesome/webfonts";
@@ -14,18 +14,19 @@ $fa-font-path: "../../vendor/fortawesome/font-awesome/webfonts";
 @import "fortawesome/font-awesome/scss/brands";
 
 .navbar {
-  + .container {
-    margin-top: 80px;
-  }
+    + .container {
+        margin-top: 80px;
+    }
 }
 
 .tutorial-big-badges {
-  font-size: 20px;
+    font-size: 20px;
 }
 
 .step-view {
-  img {
-    max-width: 100% !important;
-    height: auto;
-  }
+    img {
+        // biome-ignore lint/complexity/noImportantStyles: override inline sizes from tutorial content
+        max-width: 100% !important;
+        height: auto;
+    }
 }

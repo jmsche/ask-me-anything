@@ -1,0 +1,73 @@
+name: Static Analysis
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PHP_VERSION: 8.6
+
+jobs:
+  phpstan:
+    name: Static Analysis with PHPStan
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          coverage: none
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: excimer
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+
+      - name: Run a static analysis with PHPStan
+        run: vendor/bin/phpstan analyse
+
+  lsp-check:
+    name: Static Analysis with Symfony LSP
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          coverage: none
+          php-version: ${{ env.PHP_VERSION }}
+          tools: symfony-cli
+          extensions: excimer
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+
+      - name: Cache Symfony Language Tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.config/symfony-cli/tools/symfony-language-tools
+          key: symfony-language-tools-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: symfony-language-tools-${{ runner.os }}-
+
+      - name: Run Symfony LSP check
+        run: symfony lsp:check --format=github
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

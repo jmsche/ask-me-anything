@@ -26,25 +26,28 @@ export class BootstrapModal {
         fetch(form.getAttribute('action'), {
             method: form.getAttribute('method'),
             body: new FormData(form),
-        }).then(response => {
-            return response.json().then(data => ({
-                json: data,
-                status: response.status,
-                response: response,
-            }));
-        }).then((data) => {
-            if (200 === data.status) {
-                this.close();
-            } else if (301 === data.status) {
-                window.location.href = data.json.redirect_url;
-            } else if (400 === data.status) {
-                this.renderBody(data.json.content);
-            } else {
-                this.fail(data.response);
-            }
-        }).catch((response) => {
-            this.fail(response);
-        });
+        })
+            .then(response => {
+                return response.json().then(data => ({
+                    json: data,
+                    status: response.status,
+                    response: response,
+                }));
+            })
+            .then(data => {
+                if (200 === data.status) {
+                    this.close();
+                } else if (301 === data.status) {
+                    window.location.href = data.json.redirect_url;
+                } else if (400 === data.status) {
+                    this.renderBody(data.json.content);
+                } else {
+                    this.fail(data.response);
+                }
+            })
+            .catch(response => {
+                this.fail(response);
+            });
     }
 
     done(data) {
@@ -72,7 +75,7 @@ export class BootstrapModal {
     close() {
         this.$modal.modal('hide');
 
-        let backdrop = document.querySelector('.modal-backdrop');
+        const backdrop = document.querySelector('.modal-backdrop');
         if (null !== backdrop) {
             backdrop.parentNode.removeChild(backdrop);
         }
@@ -84,25 +87,22 @@ export class BootstrapModal {
 
     render(url) {
         fetch(url)
-            .then(function(response) {
-                return response.json();
-            })
-            .then((json) => {
+            .then(response => response.json())
+            .then(json => {
                 this.renderBody(json.content);
                 this.$modal.modal('show');
-            })
-        ;
+            });
     }
 
     renderBody(content) {
         this.modal.innerHTML = content;
 
-        let form = this.modal.querySelector('form');
+        const form = this.modal.querySelector('form');
         if (null !== form) {
-            form.addEventListener('submit', (event) => this.submit(event));
+            form.addEventListener('submit', event => this.submit(event));
         }
 
-        this.modal.querySelectorAll('a:not([href="#"]):not([data-bootstrap=modal-change-location])').forEach((link) => {
+        this.modal.querySelectorAll('a:not([href="#"]):not([data-bootstrap=modal-change-location])').forEach(link => {
             link.addEventListener('click', event => this.clickLink(event));
         });
 
@@ -110,8 +110,8 @@ export class BootstrapModal {
     }
 }
 
-document.querySelectorAll('[data-bootstrap=modal]').forEach((el) => {
-    el.addEventListener('click', (event) => {
+document.querySelectorAll('[data-bootstrap=modal]').forEach(el => {
+    el.addEventListener('click', event => {
         event.preventDefault();
         new BootstrapModal(event.currentTarget.getAttribute('href'), event.currentTarget.dataset.modalClass);
     });

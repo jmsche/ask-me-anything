@@ -4750,6 +4750,22 @@
                     "scoped_clients": []
                 }
             },
+            "kocal_biome_js": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "binary_version": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "Biome.js CLI version to download.",
+                        "examples": [
+                            [
+                                "v1.9.4",
+                                "2.0.0"
+                            ]
+                        ]
+                    }
+                },
+                "additionalProperties": false
+            },
             "leapt_core": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -11887,6 +11903,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "kocal_biome_js": {
+                    "$ref": "#/$defs/nodes/kocal_biome_js"
+                },
                 "leapt_core": {
                     "$ref": "#/$defs/nodes/leapt_core"
                 },

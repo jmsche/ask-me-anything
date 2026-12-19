@@ -96,6 +96,19 @@
             "fixtures/.gitignore"
         ]
     },
+    "kocal/biome-js-bundle": {
+        "version": "2.1",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "2.0",
+            "ref": "e748fc31eee6e9d9ceaf5ec4f51a371f9f619723"
+        },
+        "files": [
+            "biome.json",
+            "config/packages/kocal_biome_js.yaml"
+        ]
+    },
     "laminas/laminas-code": {
         "version": "4.4.0"
     },
@@ -614,6 +627,15 @@
     },
     "twig/twig": {
         "version": "v3.3.2"
+    },
+    "vincentlanglet/twig-cs-fixer": {
+        "version": "4.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "3.0",
+            "ref": "0a2d420aa6554f632804a3f21624e16314fe8588"
+        }
     },
     "webmozart/assert": {
         "version": "1.10.0"

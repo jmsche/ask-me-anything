@@ -29,11 +29,11 @@
                         <td>{{ message.createdOn|date('d/m/Y H:i') }}</td>
                         <td class="text-right">
                             <div class="btn-group btn-group-sm" role="group">
-                                <a href="{{ path('app_contact_view', { 'id': message.id }) }}" class="btn btn-secondary">
+                                <a href="{{ path('app_contact_view', { id: message.id }) }}" class="btn btn-secondary">
                                     <i class="fas fa-fw fa-eye"></i>
                                     {{ 'datalist.actions.view'|trans }}
                                 </a>
-                                <a href="{{ path('app_contact_delete', { 'id': message.id }) }}" class="btn btn-danger" data-bootstrap="modal">
+                                <a href="{{ path('app_contact_delete', { id: message.id }) }}" class="btn btn-danger" data-bootstrap="modal">
                                     <i class="fas fa-fw fa-trash"></i>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </a>

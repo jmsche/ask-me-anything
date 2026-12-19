@@ -1,0 +1,46 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "files": {
+        "includes": [
+            "**",
+            "!**/assets/icons/**/*",
+            "!**/assets/vendor/**/*",
+            "!**/assets/controllers/csrf_protection_controller.js",
+            "!**/assets/controllers.json",
+            "!**/composer.json",
+            "!**/config/schema.json",
+            "!**/public/**/*",
+            "!**/tests/**/*",
+            "!**/var/**/*",
+            "!**/vendor/**/*"
+        ]
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "arrowParentheses": "asNeeded"
+        }
+    },
+    "markdown": {
+        "formatter": {
+            "enabled": true
+        }
+    },
+    "yaml": {
+        "formatter": {
+            "enabled": false
+        }
+    },
+    "linter": {
+        "rules": {
+            "suspicious": {
+                "noDocumentCookie": "off"
+            }
+        }
+    }
+}
