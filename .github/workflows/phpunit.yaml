@@ -14,7 +14,7 @@ permissions:
 
 env:
   APP_ENV: test
-  APP_DEBUG: 0
+  APP_DEBUG: 1
   PHP_VERSION: 8.6
   DATABASE_URL: 'mysql://root:root@127.0.0.1:3306/ask_me_anything?serverVersion=11.8.6-MariaDB'
 
