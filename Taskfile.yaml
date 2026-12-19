@@ -60,22 +60,3 @@ tasks:
         desc: Fix code style
         cmds:
             - symfony composer cs:fix
-
-    node_modules:
-        desc: Update frontend vendors
-        cmds:
-            - yarn install
-        sources:
-            - yarn.lock
-        generates:
-            - node_modules/**/*
-
-    assets:
-        desc: Build frontend assets
-        cmds:
-            - task: node_modules
-            - yarn run dev
-        sources:
-            - assets/**/*
-        generates:
-            - public/build/**/*

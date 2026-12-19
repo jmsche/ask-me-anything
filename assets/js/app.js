@@ -1,6 +1,5 @@
-import 'jquery';
-import 'bootstrap/dist/js/bootstrap.js';
-import 'popper.js/dist/umd/popper.js';
+import $ from 'jquery';
+import 'bootstrap';
 
 import './modals.js';
 import '../styles/app.scss';

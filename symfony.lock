@@ -273,6 +273,21 @@
     "symfony/asset": {
         "version": "v5.3.2"
     },
+    "symfony/asset-mapper": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "e6c7a755207c237c61e1d16ace459b5e73593316"
+        },
+        "files": [
+            "assets/app.js",
+            "assets/styles/app.css",
+            "config/packages/asset_mapper.yaml",
+            "importmap.php"
+        ]
+    },
     "symfony/browser-kit": {
         "version": "v5.3.0"
     },
@@ -581,24 +596,21 @@
             "config/routes/web_profiler.yaml"
         ]
     },
-    "symfony/webpack-encore-bundle": {
-        "version": "2.4",
+    "symfony/yaml": {
+        "version": "v5.3.3"
+    },
+    "symfonycasts/sass-bundle": {
+        "version": "0.10",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
-            "version": "2.3",
-            "ref": "ea8614635a1638907844e415f7348496eefb4fa6"
+            "version": "0.8",
+            "ref": "caa1f77e781d87c62ac01a7bcac74737f246db89"
         },
         "files": [
-            "assets/app.js",
-            "assets/styles/app.css",
-            "config/packages/webpack_encore.yaml",
-            "package.json",
-            "webpack.config.js"
+            "config/packages/symfonycasts_sass.yaml",
+            "assets/styles/app.scss"
         ]
-    },
-    "symfony/yaml": {
-        "version": "v5.3.3"
     },
     "symplify/easy-coding-standard": {
         "version": "v9.3.27"

@@ -6,4 +6,7 @@ http:
     daemon: true
 
 workers:
+    # Watch and build Sass files
+    sass:
+        cmd: ['symfony', 'console', 'sass:build', '--watch']
     docker_compose: ~

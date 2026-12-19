@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 export class BootstrapModal {
     constructor(url, modalClass) {
         this.modal = document.createElement('div');

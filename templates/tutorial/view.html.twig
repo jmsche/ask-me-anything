@@ -146,10 +146,6 @@
 
 {% endblock body %}
 
-{% block extra_stylesheets %}
-    {{ encore_entry_link_tags('tutorial-view') }}
-{% endblock extra_stylesheets %}
-
-{% block extra_javascript %}
-    {{ encore_entry_script_tags('tutorial-view') }}
-{% endblock extra_javascript %}
+{% block importmap %}
+    {{ importmap(['app', 'tutorial-view']) }}
+{% endblock importmap %}
