@@ -2,7 +2,7 @@
 
 {% block body %}
 
-    <a href="{{ path('app_category_create') }}" class="btn btn-primary float-right">
+    <a href="{{ path('app_category_create') }}" class="btn btn-primary float-end">
         <i class="fas fa-fw fa-plus"></i>
         {{ 'datalist.actions.create'|trans }}
     </a>
@@ -17,7 +17,7 @@
                     <th>{{ 'category.field.name'|trans }}</th>
                     <th>{{ 'category.field.slug'|trans }}</th>
                     <th>{{ 'category.field.weight'|trans }}</th>
-                    <th class="text-right">{{ 'datalist.actions.label'|trans }}</th>
+                    <th class="text-end">{{ 'datalist.actions.label'|trans }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,13 +27,13 @@
                         <td>{{ category.name }}</td>
                         <td>{{ category.slug }}</td>
                         <td>{{ category.weight }}</td>
-                        <td class="text-right">
+                        <td class="text-end">
                             <div class="btn-group btn-group-sm" role="group">
                                 <a href="{{ path('app_category_update', { id: category.id }) }}" class="btn btn-secondary">
                                     <i class="fas fa-fw fa-pencil-alt"></i>
                                     {{ 'datalist.actions.update'|trans }}
                                 </a>
-                                <a href="{{ path('app_category_delete', { id: category.id }) }}" class="btn btn-danger" data-bootstrap="modal">
+                                <a href="{{ path('app_category_delete', { id: category.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }}>
                                     <i class="fas fa-fw fa-trash"></i>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </a>

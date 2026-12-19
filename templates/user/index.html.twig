@@ -2,7 +2,7 @@
 
 {% block body %}
 
-    <a href="{{ path('app_user_create') }}" class="btn btn-primary float-right">
+    <a href="{{ path('app_user_create') }}" class="btn btn-primary float-end">
         <i class="fas fa-fw fa-plus"></i>
         {{ 'datalist.actions.create'|trans }}
     </a>
@@ -15,7 +15,7 @@
                 <tr>
                     <th>{{ 'user.field.username'|trans }}</th>
                     <th>{{ 'user.field.role'|trans }}</th>
-                    <th class="text-right">{{ 'datalist.actions.label'|trans }}</th>
+                    <th class="text-end">{{ 'datalist.actions.label'|trans }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -23,13 +23,13 @@
                     <tr>
                         <td>{{ user.username }}</td>
                         <td>{{ "user.choices.role.#{user.role.value}"|trans }}</td>
-                        <td class="text-right">
+                        <td class="text-end">
                             <div class="btn-group btn-group-sm" role="group">
                                 <a href="{{ path('app_user_update', { id: user.id }) }}" class="btn btn-secondary">
                                     <i class="fas fa-fw fa-pencil-alt"></i>
                                     {{ 'datalist.actions.update'|trans }}
                                 </a>
-                                <a href="{{ path('app_user_delete', { id: user.id }) }}" class="btn btn-danger" data-bootstrap="modal">
+                                <a href="{{ path('app_user_delete', { id: user.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }}>
                                     <i class="fas fa-fw fa-trash"></i>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </a>

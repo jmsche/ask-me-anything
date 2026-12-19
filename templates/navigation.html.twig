@@ -6,12 +6,12 @@
             <i class="fas fa-fw fa-question"></i>
             Ask Me Anything
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#user-nav" aria-controls="user-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#user-nav" aria-controls="user-nav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="user-nav">
-            <ul class="navbar-nav mr-auto">
+            <ul class="navbar-nav me-auto">
                 {% if is_granted('ROLE_SUPER_ADMIN') %}
                     {{ nav_link(path('app_category_index'), 'category.navigation_label'|trans, 'folder-open') }}
                     {{ nav_link(path('app_user_index'), 'user.navigation_label'|trans, 'user') }}
@@ -25,7 +25,7 @@
                 {% endif %}
             </ul>
 
-            <ul class="navbar-nav ml-auto mr-md-0">
+            <ul class="navbar-nav ms-auto me-md-0">
                 <li class="nav-item">
                     <a href="{{ path(is_granted('ROLE_ADMIN') ? 'app_security_logout' : 'app_security_login') }}" class="nav-link">
                         <i class="fas fa-fw fa-key"></i>

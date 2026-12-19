@@ -17,21 +17,21 @@
         {% endif %}
 
         {% if can_edit %}
-            <a href="{{ path('app_tutorial_delete', { id: tutorial.id }) }}" class="btn btn-danger float-right" data-bootstrap="modal">
+            <a href="{{ path('app_tutorial_delete', { id: tutorial.id }) }}" class="btn btn-danger float-end" {{ stimulus_controller('modal') }}>
                 <i class="fas fa-fw fa-trash"></i>
                 {{ 'datalist.actions.delete'|trans }}
             </a>
-            <a href="{{ path('app_tutorial_update', { id: tutorial.id }) }}" class="btn btn-secondary float-right mr-1">
+            <a href="{{ path('app_tutorial_update', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
                 <i class="fas fa-fw fa-pencil-alt"></i>
                 {{ 'datalist.actions.update'|trans }}
             </a>
             {% if tutorial.locked %}
-                <a href="{{ path('app_tutorial_unlock', { id: tutorial.id }) }}" class="btn btn-secondary float-right mr-1">
+                <a href="{{ path('app_tutorial_unlock', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
                     <i class="fas fa-fw fa-lock-open"></i>
                     Déverrouiller
                 </a>
             {% else %}
-                <a href="{{ path('app_tutorial_lock', { id: tutorial.id }) }}" class="btn btn-secondary float-right mr-1">
+                <a href="{{ path('app_tutorial_lock', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
                     <i class="fas fa-fw fa-lock"></i>
                     Verrouiller
                 </a>
@@ -39,12 +39,12 @@
 
             {% if is_granted('ROLE_SUPER_ADMIN') %}
                 {% if tutorial.visible %}
-                    <a href="{{ path('app_tutorial_set_invisible', { id: tutorial.id }) }}" class="btn btn-secondary float-right mr-1">
+                    <a href="{{ path('app_tutorial_set_invisible', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
                         <i class="fas fa-fw fa-eye-slash"></i>
                         Rendre invisible
                     </a>
                 {% else %}
-                    <a href="{{ path('app_tutorial_set_visible', { id: tutorial.id }) }}" class="btn btn-secondary float-right mr-1">
+                    <a href="{{ path('app_tutorial_set_visible', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
                         <i class="fas fa-fw fa-eye"></i>
                         Rendre visible
                     </a>
@@ -55,14 +55,14 @@
 
     <div style="clear: both;"></div>
 
-    <p class="text-right mt-3">
-        <span class="badge badge-secondary tutorial-big-badges">
+    <p class="text-end mt-3">
+        <span class="badge text-bg-secondary tutorial-big-badges">
             <i class="fas fa-fw fa-lock{{ not tutorial.locked ? '-open' }}"></i>
             {{ "tutorial.view.#{tutorial.locked ? 'locked' : 'unlocked'}"|trans }}
         </span>
 
         {% if not tutorial.visible %}
-            <span class="badge badge-secondary mr-1 tutorial-big-badges">
+            <span class="badge text-bg-secondary me-1 tutorial-big-badges">
                 <i class="fas fa-fw fa-eye-slash"></i>
                 {{ 'tutorial.view.invisible'|trans }}
             </span>
@@ -74,38 +74,38 @@
 
     <p class="text-center">
         {% if can_edit %}
-            <a href="{{ path('app_step_create', { id: tutorial.id }) }}" class="btn btn-success" data-title="{{ 'tutorial.view.steps.add'|trans }}" data-toggle="tooltip">
+            <a href="{{ path('app_step_create', { id: tutorial.id }) }}" class="btn btn-success" data-bs-title="{{ 'tutorial.view.steps.add'|trans }}" data-bs-toggle="tooltip">
                 <i class="fas fa-fw fa-plus"></i>
             </a>
 
             {% if step is not null %}
                 {% if tutorial.steps|length > 1 %}
                     {% if step_number != 1 %}
-                        <a href="{{ path('app_step_move_prev', { id: step.id }) }}" class="btn btn-primary" data-title="{{ 'tutorial.view.steps.move_prev'|trans }}" data-toggle="tooltip">
+                        <a href="{{ path('app_step_move_prev', { id: step.id }) }}" class="btn btn-primary" data-bs-title="{{ 'tutorial.view.steps.move_prev'|trans }}" data-bs-toggle="tooltip">
                             <i class="fas fa-arrow-left tutorial-big-badges"></i>
                         </a>
                     {% else %}
-                        <button type="button" class="btn btn-primary disabled" data-title="{{ 'tutorial.view.steps.move_prev'|trans }}" data-toggle="tooltip">
+                        <button type="button" class="btn btn-primary disabled" data-bs-title="{{ 'tutorial.view.steps.move_prev'|trans }}" data-bs-toggle="tooltip">
                             <i class="fas fa-arrow-left tutorial-big-badges"></i>
                         </button>
                     {% endif %}
 
                     {% if step_number != tutorial.steps|length %}
-                        <a href="{{ path('app_step_move_next', { id: step.id }) }}" class="btn btn-primary" data-title="{{ 'tutorial.view.steps.move_next'|trans }}" data-toggle="tooltip">
+                        <a href="{{ path('app_step_move_next', { id: step.id }) }}" class="btn btn-primary" data-bs-title="{{ 'tutorial.view.steps.move_next'|trans }}" data-bs-toggle="tooltip">
                             <i class="fas fa-arrow-right tutorial-big-badges"></i>
                         </a>
                     {% else %}
-                        <button type="button" class="btn btn-primary disabled" data-title="{{ 'tutorial.view.steps.move_next'|trans }}" data-toggle="tooltip">
+                        <button type="button" class="btn btn-primary disabled" data-bs-title="{{ 'tutorial.view.steps.move_next'|trans }}" data-bs-toggle="tooltip">
                             <i class="fas fa-arrow-right tutorial-big-badges"></i>
                         </button>
                     {% endif %}
                 {% endif %}
 
-                <a href="{{ path('app_step_update', { id: step.id }) }}" class="btn btn-secondary" data-title="{{ 'tutorial.view.steps.update'|trans }}" data-toggle="tooltip">
+                <a href="{{ path('app_step_update', { id: step.id }) }}" class="btn btn-secondary" data-bs-title="{{ 'tutorial.view.steps.update'|trans }}" data-bs-toggle="tooltip">
                     <i class="fas fa-fw fa-pencil-alt"></i>
                 </a>
 
-                <a href="{{ path('app_step_delete', { id: step.id }) }}" class="btn btn-danger" data-bootstrap="modal" data-title="{{ 'tutorial.view.steps.delete'|trans }}" data-toggle="tooltip">
+                <a href="{{ path('app_step_delete', { id: step.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }} data-bs-title="{{ 'tutorial.view.steps.delete'|trans }}" data-bs-toggle="tooltip">
                     <i class="fas fa-fw fa-trash"></i>
                 </a>
             {% endif %}
@@ -118,9 +118,9 @@
         <h3 class="mt-5 mb-3 text-center">
             {% if tutorial.steps|length > 1 %}
                 {% if step_number != 1 %}
-                    <a href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number - 1 }) }}" data-title="{{ 'tutorial.view.steps.prev'|trans }}" data-toggle="tooltip"><i class="fas fa-fast-backward tutorial-big-badges"></i></a>
+                    <a href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number - 1 }) }}" data-bs-title="{{ 'tutorial.view.steps.prev'|trans }}" data-bs-toggle="tooltip"><i class="fas fa-fast-backward tutorial-big-badges"></i></a>
                 {% else %}
-                    <i class="fas fa-fast-backward tutorial-big-badges text-muted" data-title="{{ 'tutorial.view.steps.prev'|trans }}" data-toggle="tooltip"></i>
+                    <i class="fas fa-fast-backward tutorial-big-badges text-muted" data-bs-title="{{ 'tutorial.view.steps.prev'|trans }}" data-bs-toggle="tooltip"></i>
                 {% endif %}
             {% endif %}
 
@@ -132,9 +132,9 @@
 
             {% if tutorial.steps|length > 1 %}
                 {% if step_number != tutorial.steps|length %}
-                    <a href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number + 1 }) }}" data-title="{{ 'tutorial.view.steps.next'|trans }}" data-toggle="tooltip"><i class="fas fa-fast-forward tutorial-big-badges"></i></a>
+                    <a href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number + 1 }) }}" data-bs-title="{{ 'tutorial.view.steps.next'|trans }}" data-bs-toggle="tooltip"><i class="fas fa-fast-forward tutorial-big-badges"></i></a>
                 {% else %}
-                    <i class="fas fa-fast-forward tutorial-big-badges text-muted" data-title="{{ 'tutorial.view.steps.next'|trans }}" data-toggle="tooltip"></i>
+                    <i class="fas fa-fast-forward tutorial-big-badges text-muted" data-bs-title="{{ 'tutorial.view.steps.next'|trans }}" data-bs-toggle="tooltip"></i>
                 {% endif %}
             {% endif %}
         </h3>

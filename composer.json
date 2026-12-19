@@ -30,12 +30,12 @@
         "symfony/stimulus-bundle": "^3.9",
         "symfony/translation": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
+        "symfony/ux-twig-component": "^3.9",
         "symfony/validator": "8.2.*",
         "symfony/yaml": "8.2.*",
         "symfonycasts/sass-bundle": "^0.10.0",
-        "thomaspark/bootswatch": "^4.6.2",
-        "twbs/bootstrap": "^4.6.2",
         "twig/extra-bundle": "^3.13.0",
+        "twig/html-extra": "^3.32",
         "twig/twig": "^3.14.2"
     },
     "require-dev": {
@@ -59,16 +59,17 @@
         "vincentlanglet/twig-cs-fixer": "^4.2.0"
     },
     "config": {
-        "optimize-autoloader": true,
-        "preferred-install": {
-            "*": "dist"
-        },
-        "sort-packages": true,
         "allow-plugins": {
             "phpstan/extension-installer": true,
             "symfony/flex": true,
             "symfony/runtime": true
-        }
+        },
+        "bump-after-update": true,
+        "optimize-autoloader": true,
+        "preferred-install": {
+            "*": "dist"
+        },
+        "sort-packages": true
     },
     "autoload": {
         "psr-4": {

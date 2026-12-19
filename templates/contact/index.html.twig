@@ -11,7 +11,7 @@
                     <th>{{ 'contact.index.status.label'|trans }}</th>
                     <th>{{ 'contact.index.author'|trans }}</th>
                     <th>{{ 'contact.index.created_on'|trans }}</th>
-                    <th class="text-right">{{ 'datalist.actions.label'|trans }}</th>
+                    <th class="text-end">{{ 'datalist.actions.label'|trans }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,13 +27,13 @@
                         </td>
                         <td>{{ message.author }}</td>
                         <td>{{ message.createdOn|date('d/m/Y H:i') }}</td>
-                        <td class="text-right">
+                        <td class="text-end">
                             <div class="btn-group btn-group-sm" role="group">
                                 <a href="{{ path('app_contact_view', { id: message.id }) }}" class="btn btn-secondary">
                                     <i class="fas fa-fw fa-eye"></i>
                                     {{ 'datalist.actions.view'|trans }}
                                 </a>
-                                <a href="{{ path('app_contact_delete', { id: message.id }) }}" class="btn btn-danger" data-bootstrap="modal">
+                                <a href="{{ path('app_contact_delete', { id: message.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }}>
                                     <i class="fas fa-fw fa-trash"></i>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </a>

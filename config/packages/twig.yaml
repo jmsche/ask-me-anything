@@ -2,9 +2,9 @@
 twig:
     file_name_pattern: '*.twig'
     form_themes:
-        - '@LeaptSlugType/bootstrap4_layout.html.twig'
-        - '@LeaptCore/Form/bootstrap_4_layout.html.twig'
-        - 'bootstrap_4_layout.html.twig'
+        - '@LeaptSlugType/bootstrap5_layout.html.twig'
+        - '@LeaptCore/Form/bootstrap_5_layout.html.twig'
+        - 'bootstrap_5_layout.html.twig'
 
 when@test:
     twig:

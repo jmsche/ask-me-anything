@@ -4,7 +4,7 @@
 {% block body %}
 
     {% if logs|length > 0 %}
-        <a href="{{ path('app_log_delete') }}" class="btn btn-danger float-right">
+        <a href="{{ path('app_log_delete') }}" class="btn btn-danger float-end">
             <i class="fas fa-fw fa-trash"></i>
             {{ 'log.index.delete'|trans }}
         </a>

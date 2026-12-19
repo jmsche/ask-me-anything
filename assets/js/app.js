@@ -1,9 +1,8 @@
-import $ from 'jquery';
-import 'bootstrap';
+import { Tooltip } from 'bootstrap';
 
-import './modals.js';
+import 'bootswatch/dist/cosmo/bootstrap.min.css';
 import '../styles/app.scss';
 
-$(() => {
-    $('[data-toggle="tooltip"]').tooltip({ container: 'body' });
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+    new Tooltip(el, { container: 'body' });
 });

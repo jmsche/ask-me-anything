@@ -11193,6 +11193,71 @@
                 },
                 "additionalProperties": false
             },
+            "twig_component": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "defaults": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "template_directory": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "components"
+                                        },
+                                        "name_prefix": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": ""
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": [
+                                        "string"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "anonymous_template_directory": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "Defaults to `components`"
+                    },
+                    "profiler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": "%kernel.debug%"
+                                    },
+                                    "collect_components": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true,
+                                        "description": "Collect components instances"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": "%kernel.debug%",
+                            "collect_components": true
+                        },
+                        "description": "Enables the profiler for Twig Component"
+                    }
+                },
+                "additionalProperties": false
+            },
             "twig_extra": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -11247,7 +11312,7 @@
                                 "properties": {
                                     "enabled": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": false
+                                        "default": true
                                     }
                                 },
                                 "additionalProperties": false
@@ -11259,7 +11324,7 @@
                             }
                         ],
                         "default": {
-                            "enabled": false
+                            "enabled": true
                         }
                     },
                     "markdown": {
@@ -11860,6 +11925,9 @@
         "twig": {
             "$ref": "#/$defs/nodes/twig"
         },
+        "twig_component": {
+            "$ref": "#/$defs/nodes/twig_component"
+        },
         "twig_extra": {
             "$ref": "#/$defs/nodes/twig_extra"
         },
@@ -11943,6 +12011,9 @@
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
@@ -12031,6 +12102,9 @@
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
                 },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
@@ -12104,6 +12178,9 @@
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"

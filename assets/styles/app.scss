@@ -1,14 +1,6 @@
-$enable-responsive-font-sizes: true;
-$custom-file-text: (
-    en: "Browse",
-    fr: "Parcourir",
-);
 // Relative to this file, so AssetMapper can resolve the fonts installed with Composer
 $fa-font-path: "../../vendor/fortawesome/font-awesome/webfonts";
 
-@import "thomaspark/bootswatch/dist/cosmo/variables";
-@import "twbs/bootstrap/scss/bootstrap";
-@import "thomaspark/bootswatch/dist/cosmo/bootswatch";
 @import "fortawesome/font-awesome/scss/fontawesome";
 @import "fortawesome/font-awesome/scss/solid";
 @import "fortawesome/font-awesome/scss/brands";

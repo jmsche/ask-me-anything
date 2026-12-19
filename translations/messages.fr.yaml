@@ -98,6 +98,9 @@ login:
     remember_me: Rester connecté(e)
     submit: Connexion
 
+modal:
+    close: Fermer
+
 navigation:
     login: Connexion
     logout: Déconnexion [%username%]
