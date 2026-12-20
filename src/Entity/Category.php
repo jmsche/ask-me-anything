@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Entity\Traits\PrimaryKeyTrait;
 use App\Entity\Traits\WeightTrait;
+use App\Validator\IconAlias;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Leapt\CoreBundle\Validator\Constraints\Slug;
@@ -34,6 +35,7 @@ class Category
     #[ORM\Column(type: Types::STRING, length: 20, unique: true)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 20)]
+    #[IconAlias]
     private ?string $icon = null;
 
     public function getName(): ?string

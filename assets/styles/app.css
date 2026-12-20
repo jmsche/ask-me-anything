@@ -1,8 +1,3 @@
-:root {
-    /* Font Awesome 7 icons are fixed-width by default: restore the v6 behaviour (opt in with .fa-fw) */
-    --fa-width: auto;
-}
-
 .navbar + .container {
     margin-top: 80px;
 }
@@ -24,4 +19,12 @@
 
 .btn-group-sm .icon {
     vertical-align: -0.175em;
+}
+
+.form-label.required {
+    &::after {
+        content: "*";
+        color: #ff4136;
+        margin-left: 4px;
+    }
 }

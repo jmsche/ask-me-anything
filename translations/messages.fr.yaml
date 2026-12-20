@@ -4,7 +4,7 @@ category:
         name: Nom
         slug: Slug
         weight: Poids
-        icon: Icône FontAwesome (solid, sans le fa-)
+        icon: Icône
         icon_short: Icône
     create:
         title: Créer une catégorie

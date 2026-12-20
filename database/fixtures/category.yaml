@@ -14,7 +14,7 @@ App\Entity\Category:
     category__mobile:
         name: Mobile
         slug: mobile
-        icon: mobile-alt
+        icon: mobile
         weight: 3
 
     category__email:
@@ -32,7 +32,7 @@ App\Entity\Category:
     category__autres:
         name: Autres
         slug: autres
-        icon: random
+        icon: shuffle
         weight: 6
 
     category__empty:

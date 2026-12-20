@@ -22,7 +22,7 @@
             <tbody>
                 {% for category in categories %}
                     <tr>
-                        <td><i class="fas fa-fw fa-{{ category.icon }}"></i></td>
+                        <td>{{ ux_icon(category.icon, { class: 'icon' }) }}</td>
                         <td>{{ category.name }}</td>
                         <td>{{ category.slug }}</td>
                         <td>{{ category.weight }}</td>

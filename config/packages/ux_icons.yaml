@@ -3,6 +3,7 @@ ux_icons:
     aliases:
         arrow-left: fa7-solid:arrow-left
         arrow-right: fa7-solid:arrow-right
+        at: fa7-solid:at
         ban: fa7-solid:ban
         chart-line: fa7-solid:chart-line
         check: fa7-solid:check
@@ -20,14 +21,17 @@ ux_icons:
         lock-open: fa7-solid:lock-open
         mobile: fa7-solid:mobile
         pencil: fa7-solid:pencil
+        phone: fa7-solid:phone
         plus: fa7-solid:plus
         question: fa7-solid:question
         robot: fa7-solid:robot
         shoe-prints: fa7-solid:shoe-prints
+        shuffle: fa7-solid:shuffle
         tablet: fa7-solid:tablet
         trash: fa7-solid:trash
         tv: fa7-solid:tv
         user: fa7-solid:user
+        wifi: fa7-solid:wifi
         xmark: fa7-solid:xmark
 
         # Browsers
