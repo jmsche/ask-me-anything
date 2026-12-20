@@ -14,7 +14,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class LogRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry, private TranslatorInterface $translator)
+    public function __construct(ManagerRegistry $registry, private readonly TranslatorInterface $translator)
     {
         parent::__construct($registry, Log::class);
     }

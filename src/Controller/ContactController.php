@@ -18,10 +18,10 @@ use Symfony\Component\Translation\TranslatableMessage;
 final class ContactController extends AbstractController
 {
     public function __construct(
-        private ContactMessageRepository $repository,
+        private readonly ContactMessageRepository $repository,
     ) {}
 
-    #[Route('', name: 'index')]
+    #[Route('', name: 'index', methods: ['GET'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function index(): Response
     {
@@ -30,7 +30,7 @@ final class ContactController extends AbstractController
         ]);
     }
 
-    #[Route('/view/{id}', name: 'view')]
+    #[Route('/view/{id}', name: 'view', methods: ['GET'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function view(ContactMessage $message): Response
     {
@@ -41,7 +41,7 @@ final class ContactController extends AbstractController
         ]);
     }
 
-    #[Route('/create', name: 'create')]
+    #[Route('/create', name: 'create', methods: ['GET', 'POST'])]
     public function create(Request $request): Response
     {
         $message = new ContactMessage();
@@ -59,11 +59,11 @@ final class ContactController extends AbstractController
         }
 
         return $this->render('contact/create.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'DELETE'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function delete(Request $request, ContactMessage $message): Response
     {
@@ -81,7 +81,7 @@ final class ContactController extends AbstractController
                 $redirectUrl = $request->headers->get('referer');
 
                 return $this->json(['result' => $result, 'redirect_url' => $redirectUrl], 301);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $status = 400;
                 $this->addFlash('danger', new TranslatableMessage('content.delete.flash.error'));
             }

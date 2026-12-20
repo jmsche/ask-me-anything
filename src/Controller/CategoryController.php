@@ -20,11 +20,11 @@ use Symfony\Component\Translation\TranslatableMessage;
 final class CategoryController extends AbstractController
 {
     public function __construct(
-        private CategoryRepository $categoryRepository,
-        private TutorialRepository $tutorialRepository,
+        private readonly CategoryRepository $categoryRepository,
+        private readonly TutorialRepository $tutorialRepository,
     ) {}
 
-    #[Route('', name: 'index')]
+    #[Route('', name: 'index', methods: ['GET'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function index(): Response
     {
@@ -33,7 +33,7 @@ final class CategoryController extends AbstractController
         ]);
     }
 
-    #[Route('/view/{slug}', name: 'view')]
+    #[Route('/view/{slug}', name: 'view', methods: ['GET'])]
     public function view(
         #[MapEntity(mapping: ['slug' => 'slug'])]
         Category $category,
@@ -45,7 +45,7 @@ final class CategoryController extends AbstractController
         ]);
     }
 
-    #[Route('/create', name: 'create')]
+    #[Route('/create', name: 'create', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function create(Request $request): Response
     {
@@ -64,11 +64,11 @@ final class CategoryController extends AbstractController
         }
 
         return $this->render('category/create.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/update/{id}', name: 'update')]
+    #[Route('/update/{id}', name: 'update', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function update(Request $request, Category $category): Response
     {
@@ -86,11 +86,11 @@ final class CategoryController extends AbstractController
         }
 
         return $this->render('category/update.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'DELETE'])]
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function delete(Request $request, Category $category): Response
     {
@@ -108,7 +108,7 @@ final class CategoryController extends AbstractController
                 $redirectUrl = $request->headers->get('referer');
 
                 return $this->json(['result' => $result, 'redirect_url' => $redirectUrl], 301);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $status = 400;
                 $this->addFlash('danger', new TranslatableMessage('content.delete.flash.error'));
             }

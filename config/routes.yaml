@@ -12,3 +12,4 @@ controllers:
 
 app_security_logout:
     path: /logout
+    methods: ['GET']

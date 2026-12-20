@@ -15,11 +15,11 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DefaultController extends AbstractController
 {
     public function __construct(
-        private CategoryRepository $categoryRepository,
-        private TutorialRepository $tutorialRepository,
+        private readonly CategoryRepository $categoryRepository,
+        private readonly TutorialRepository $tutorialRepository,
     ) {}
 
-    #[Route('', name: 'index')]
+    #[Route('', name: 'index', methods: ['GET'])]
     public function index(): Response
     {
         return $this->render('default/index.html.twig', [
@@ -27,7 +27,7 @@ final class DefaultController extends AbstractController
         ]);
     }
 
-    #[Route('/search', name: 'search')]
+    #[Route('/search', name: 'search', methods: ['GET'])]
     public function search(Request $request): Response
     {
         $query = $request->query->get('q');

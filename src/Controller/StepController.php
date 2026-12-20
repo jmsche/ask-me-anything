@@ -21,10 +21,10 @@ use Symfony\Component\Translation\TranslatableMessage;
 final class StepController extends AbstractController
 {
     public function __construct(
-        private StepRepository $stepRepository,
+        private readonly StepRepository $stepRepository,
     ) {}
 
-    #[Route('/create/{id}', name: 'create')]
+    #[Route('/create/{id}', name: 'create', methods: ['GET', 'POST'])]
     public function create(Request $request, Tutorial $tutorial): Response
     {
         if ($tutorial->isLocked() && !$this->isGranted('ROLE_SUPER_ADMIN')) {
@@ -53,11 +53,11 @@ final class StepController extends AbstractController
         }
 
         return $this->render('step/create.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/update/{id}', name: 'update')]
+    #[Route('/update/{id}', name: 'update', methods: ['GET', 'POST'])]
     public function update(Step $step, Request $request): Response
     {
         $this->secure($step);
@@ -76,11 +76,11 @@ final class StepController extends AbstractController
         }
 
         return $this->render('step/update.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'DELETE'])]
     public function delete(Request $request, Step $step): Response
     {
         $this->secure($step);
@@ -100,7 +100,7 @@ final class StepController extends AbstractController
                 $redirectUrl = $this->generateUrl('app_tutorial_view', ['id' => $tutorialId]);
 
                 return $this->json(['result' => $result, 'redirect_url' => $redirectUrl], 301);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $status = 400;
                 $this->addFlash('danger', new TranslatableMessage('content.delete.flash.error'));
             }
@@ -111,7 +111,7 @@ final class StepController extends AbstractController
         ])], $status);
     }
 
-    #[Route('/move-prev/{id}', name: 'move_prev')]
+    #[Route('/move-prev/{id}', name: 'move_prev', methods: ['GET'])]
     public function movePrev(Step $step): Response
     {
         $this->secure($step);
@@ -131,7 +131,7 @@ final class StepController extends AbstractController
         ]);
     }
 
-    #[Route('/move-next/{id}', name: 'move_next')]
+    #[Route('/move-next/{id}', name: 'move_next', methods: ['GET'])]
     public function moveNext(Step $step): Response
     {
         $this->secure($step);
@@ -151,7 +151,7 @@ final class StepController extends AbstractController
         ]);
     }
 
-    #[Route('/upload-file', name: 'upload_file')]
+    #[Route('/upload-file', name: 'upload_file', methods: ['POST'])]
     public function uploadFile(Request $request): Response
     {
         try {

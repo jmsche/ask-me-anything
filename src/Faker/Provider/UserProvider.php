@@ -11,7 +11,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 final class UserProvider extends BaseProvider
 {
-    public function __construct(Generator $generator, private UserPasswordHasherInterface $passwordHasher)
+    public function __construct(Generator $generator, private readonly UserPasswordHasherInterface $passwordHasher)
     {
         parent::__construct($generator);
     }

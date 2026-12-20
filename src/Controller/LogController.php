@@ -16,10 +16,10 @@ use Symfony\Component\Translation\TranslatableMessage;
 final class LogController extends AbstractController
 {
     public function __construct(
-        private LogRepository $repository,
+        private readonly LogRepository $repository,
     ) {}
 
-    #[Route('', name: 'index')]
+    #[Route('', name: 'index', methods: ['GET'])]
     public function index(): Response
     {
         return $this->render('log/index.html.twig', [
@@ -27,7 +27,7 @@ final class LogController extends AbstractController
         ]);
     }
 
-    #[Route('/delete', name: 'delete')]
+    #[Route('/delete', name: 'delete', methods: ['GET'])]
     public function delete(): Response
     {
         $this->repository->deleteAllData();

@@ -12,7 +12,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 final class TutorialRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry, private AuthorizationCheckerInterface $authorizationChecker)
+    public function __construct(ManagerRegistry $registry, private readonly AuthorizationCheckerInterface $authorizationChecker)
     {
         parent::__construct($registry, Tutorial::class);
     }

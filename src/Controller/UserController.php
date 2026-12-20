@@ -19,10 +19,10 @@ use Symfony\Component\Translation\TranslatableMessage;
 final class UserController extends AbstractController
 {
     public function __construct(
-        private UserRepository $userRepository,
+        private readonly UserRepository $userRepository,
     ) {}
 
-    #[Route('', name: 'index')]
+    #[Route('', name: 'index', methods: ['GET'])]
     public function index(): Response
     {
         return $this->render('user/index.html.twig', [
@@ -30,7 +30,7 @@ final class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/create', name: 'create')]
+    #[Route('/create', name: 'create', methods: ['GET', 'POST'])]
     public function create(Request $request): Response
     {
         $user = new User();
@@ -48,11 +48,11 @@ final class UserController extends AbstractController
         }
 
         return $this->render('user/create.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/update/{id}', name: 'update')]
+    #[Route('/update/{id}', name: 'update', methods: ['GET', 'POST'])]
     public function update(Request $request, User $user): Response
     {
         $form = $this->createForm(UserType::class, $user, [
@@ -69,11 +69,11 @@ final class UserController extends AbstractController
         }
 
         return $this->render('user/update.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'DELETE'])]
     public function delete(Request $request, User $user): Response
     {
         $status = 200;
@@ -90,7 +90,7 @@ final class UserController extends AbstractController
                 $redirectUrl = $request->headers->get('referer');
 
                 return $this->json(['result' => $result, 'redirect_url' => $redirectUrl], 301);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $status = 400;
                 $this->addFlash('danger', new TranslatableMessage('content.delete.flash.error'));
             }

@@ -20,11 +20,11 @@ use Symfony\Component\Translation\TranslatableMessage;
 final class TutorialController extends AbstractController
 {
     public function __construct(
-        private TutorialRepository $tutorialRepository,
-        private LogRepository $logRepository,
+        private readonly TutorialRepository $tutorialRepository,
+        private readonly LogRepository $logRepository,
     ) {}
 
-    #[Route('/view/{id}/{stepNumber}', name: 'view', defaults: ['stepNumber' => 1])]
+    #[Route('/view/{id}/{stepNumber}', name: 'view', defaults: ['stepNumber' => 1], methods: ['GET'])]
     public function view(Request $request, Tutorial $tutorial, int $stepNumber): Response
     {
         if (!$tutorial->isVisible() && !$this->isGranted('ROLE_SUPER_ADMIN')) {
@@ -47,7 +47,7 @@ final class TutorialController extends AbstractController
         ]);
     }
 
-    #[Route('/create', name: 'create')]
+    #[Route('/create', name: 'create', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
     public function create(Request $request): Response
     {
@@ -66,11 +66,11 @@ final class TutorialController extends AbstractController
         }
 
         return $this->render('tutorial/create.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/update/{id}', name: 'update')]
+    #[Route('/update/{id}', name: 'update', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
     public function update(Tutorial $tutorial, Request $request): Response
     {
@@ -90,11 +90,11 @@ final class TutorialController extends AbstractController
         }
 
         return $this->render('tutorial/update.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'DELETE'])]
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Tutorial $tutorial): Response
     {
@@ -114,7 +114,7 @@ final class TutorialController extends AbstractController
                 $redirectUrl = $this->generateUrl('app_default_index');
 
                 return $this->json(['result' => $result, 'redirect_url' => $redirectUrl], 301);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $status = 400;
                 $this->addFlash('danger', new TranslatableMessage('content.delete.flash.error'));
             }
@@ -125,7 +125,7 @@ final class TutorialController extends AbstractController
         ])], $status);
     }
 
-    #[Route('/lock/{id}', name: 'lock')]
+    #[Route('/lock/{id}', name: 'lock', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function lock(Tutorial $tutorial): Response
     {
@@ -141,7 +141,7 @@ final class TutorialController extends AbstractController
         return $this->redirectToRoute('app_tutorial_view', ['id' => $tutorial->getId()]);
     }
 
-    #[Route('/unlock/{id}', name: 'unlock')]
+    #[Route('/unlock/{id}', name: 'unlock', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function unlock(Tutorial $tutorial): Response
     {
@@ -157,7 +157,7 @@ final class TutorialController extends AbstractController
         return $this->redirectToRoute('app_tutorial_view', ['id' => $tutorial->getId()]);
     }
 
-    #[Route('/set-visible/{id}', name: 'set_visible')]
+    #[Route('/set-visible/{id}', name: 'set_visible', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function setVisible(Tutorial $tutorial): Response
     {
@@ -173,7 +173,7 @@ final class TutorialController extends AbstractController
         return $this->redirectToRoute('app_tutorial_view', ['id' => $tutorial->getId()]);
     }
 
-    #[Route('/set-invisible/{id}', name: 'set_invisible')]
+    #[Route('/set-invisible/{id}', name: 'set_invisible', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function setInvisible(Tutorial $tutorial): Response
     {
