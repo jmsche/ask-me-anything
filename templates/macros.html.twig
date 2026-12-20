@@ -1,7 +1,7 @@
 {% macro nav_link(link, label, icon) %}
     <li class="nav-item">
         <a class="nav-link {{ is_active_path(link) ? 'active' : '' }}" href="{{ link }}"{% if is_active_path(link) %} aria-current="page"{% endif %}>
-            <i class="fas fa-fw fa-{{ icon }}"></i>
+            {{ ux_icon(icon, { class: 'icon me-1' }) }}
             {{ label }}
         </a>
     </li>

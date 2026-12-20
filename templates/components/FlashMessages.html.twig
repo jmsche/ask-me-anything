@@ -1,16 +1,16 @@
 {% for type, messages in app.flashes %}
-    {% if type == 'success' %}
+    {% if type === 'success' %}
         {% set icon = 'check' %}
-    {% elseif type == 'danger' %}
-        {% set icon = 'ban' %}
+    {% elseif type === 'info' %}
+        {% set icon = 'circle-info' %}
     {% else %}
-        {% set icon = type %}
+        {% set icon = 'ban' %}
     {% endif %}
     {% for message in messages %}
         <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'modal.close'|trans }}"></button>
 
-            <i class="fas fa-fw fa-{{ icon }}"></i>&nbsp;
+            {{ ux_icon(icon, { class: 'icon me-2' }) }}
             {{ message|trans|raw }}
         </div>
     {% endfor %}

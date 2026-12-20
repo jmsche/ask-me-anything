@@ -42,7 +42,7 @@
 {%- endif -%}
 {%- set has_content = content is not empty or block('content') is not empty -%}
 {%- if tooltip -%}
-    {%- set default_attrs = default_attrs|merge({ 'data-bs-title': content ?: block('content') }) -%}
+    {%- set default_attrs = default_attrs|merge({ 'data-bs-title': (content ?: block('content'))|trim }) -%}
 {%- endif -%}
 
 {%- if final_tag == 'a' -%}

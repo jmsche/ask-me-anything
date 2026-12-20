@@ -29,14 +29,14 @@
                         <td>{{ message.author }}</td>
                         <td>{{ message.createdOn|date('d/m/Y H:i') }}</td>
                         <td class="text-end">
-                            <div class="btn-group btn-group-sm" role="group">
+                            <twig:ButtonGroup size="sm">
                                 <twig:Button href="{{ path('app_contact_view', { id: message.id }) }}" color="secondary" icon="eye">
                                     {{ 'datalist.actions.view'|trans }}
                                 </twig:Button>
                                 <twig:Button href="{{ path('app_contact_delete', { id: message.id }) }}" color="danger" icon="trash" modal>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </twig:Button>
-                            </div>
+                            </twig:ButtonGroup>
                         </td>
                     </tr>
                 {% endfor %}

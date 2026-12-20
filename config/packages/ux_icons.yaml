@@ -2,16 +2,28 @@
 ux_icons:
     aliases:
         arrow-left: fa7-solid:arrow-left
+        arrow-right: fa7-solid:arrow-right
         ban: fa7-solid:ban
+        chart-line: fa7-solid:chart-line
         check: fa7-solid:check
+        circle-info: fa7-solid:circle-info
+        envelope: fa7-solid:envelope
         eye: fa7-solid:eye
         eye-slash: fa7-solid:eye-slash
+        file-signature: fa7-solid:file-signature
+        fast-backward: fa7-solid:fast-backward
+        fast-forward: fa7-solid:fast-forward
+        folder-open: fa7-solid:folder-open
+        key: fa7-solid:key
         lock: fa7-solid:lock
         lock-open: fa7-solid:lock-open
         pencil: fa7-solid:pencil
         plus: fa7-solid:plus
+        question: fa7-solid:question
         robot: fa7-solid:robot
+        shoe-prints: fa7-solid:shoe-prints
         trash: fa7-solid:trash
+        user: fa7-solid:user
         xmark: fa7-solid:xmark
 
     # Default HTML attributes to add to all icons

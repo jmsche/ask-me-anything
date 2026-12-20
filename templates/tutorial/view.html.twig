@@ -66,7 +66,7 @@
     <h1 class="text-center mb-4">{{ tutorial.name }}</h1>
     <p class="text-center">{{ tutorial.description }}</p>
 
-    <p class="text-center">
+    <p class="text-center tutorial-big-badges">
         {% if can_edit %}
             <twig:Button href="{{ path('app_step_create', { id: tutorial.id }) }}" color="success" icon="plus" tooltip>
                 {{ 'tutorial.view.steps.add'|trans }}
@@ -74,34 +74,22 @@
 
             {% if step is not null %}
                 {% if tutorial.steps|length > 1 %}
-                    {% if step_number != 1 %}
-                        <a href="{{ path('app_step_move_prev', { id: step.id }) }}" class="btn btn-primary" data-bs-title="{{ 'tutorial.view.steps.move_prev'|trans }}" data-bs-toggle="tooltip">
-                            <i class="fas fa-arrow-left tutorial-big-badges"></i>
-                        </a>
-                    {% else %}
-                        <button type="button" class="btn btn-primary disabled" data-bs-title="{{ 'tutorial.view.steps.move_prev'|trans }}" data-bs-toggle="tooltip">
-                            <i class="fas fa-arrow-left tutorial-big-badges"></i>
-                        </button>
-                    {% endif %}
+                    <twig:Button href="{{ path('app_step_move_prev', { id: step.id }) }}" icon="arrow-left" tooltip :disabled="step_number === 1">
+                        {{ 'tutorial.view.steps.move_prev'|trans }}
+                    </twig:Button>
 
-                    {% if step_number != tutorial.steps|length %}
-                        <a href="{{ path('app_step_move_next', { id: step.id }) }}" class="btn btn-primary" data-bs-title="{{ 'tutorial.view.steps.move_next'|trans }}" data-bs-toggle="tooltip">
-                            <i class="fas fa-arrow-right tutorial-big-badges"></i>
-                        </a>
-                    {% else %}
-                        <button type="button" class="btn btn-primary disabled" data-bs-title="{{ 'tutorial.view.steps.move_next'|trans }}" data-bs-toggle="tooltip">
-                            <i class="fas fa-arrow-right tutorial-big-badges"></i>
-                        </button>
-                    {% endif %}
+                    <twig:Button href="{{ path('app_step_move_next', { id: step.id }) }}" icon="arrow-right" tooltip :disabled="step_number === tutorial.steps|length">
+                        {{ 'tutorial.view.steps.move_next'|trans }}
+                    </twig:Button>
                 {% endif %}
 
-                <a href="{{ path('app_step_update', { id: step.id }) }}" class="btn btn-secondary" data-bs-title="{{ 'tutorial.view.steps.update'|trans }}" data-bs-toggle="tooltip">
-                    <i class="fas fa-fw fa-pencil-alt"></i>
-                </a>
+                <twig:Button href="{{ path('app_step_update', { id: step.id }) }}" color="secondary" icon="pencil" tooltip>
+                    {{ 'tutorial.view.steps.update'|trans }}
+                </twig:Button>
 
-                <a href="{{ path('app_step_delete', { id: step.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }} data-bs-title="{{ 'tutorial.view.steps.delete'|trans }}" data-bs-toggle="tooltip">
-                    <i class="fas fa-fw fa-trash"></i>
-                </a>
+                <twig:Button href="{{ path('app_step_delete', { id: step.id }) }}" color="danger" icon="trash" tooltip>
+                    {{ 'tutorial.view.steps.delete'|trans }}
+                </twig:Button>
             {% endif %}
         {% endif %}
     </p>
@@ -109,27 +97,23 @@
     {% if tutorial.steps|length == 0 %}
         <div class="alert alert-info">{{ 'tutorial.view.no_steps'|trans }}</div>
     {% else %}
-        <h3 class="mt-5 mb-3 text-center">
+        <h3 class="mt-5 mb-3 text-center tutorial-big-badges">
             {% if tutorial.steps|length > 1 %}
-                {% if step_number != 1 %}
-                    <a href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number - 1 }) }}" data-bs-title="{{ 'tutorial.view.steps.prev'|trans }}" data-bs-toggle="tooltip"><i class="fas fa-fast-backward tutorial-big-badges"></i></a>
-                {% else %}
-                    <i class="fas fa-fast-backward tutorial-big-badges text-muted" data-bs-title="{{ 'tutorial.view.steps.prev'|trans }}" data-bs-toggle="tooltip"></i>
-                {% endif %}
+                <twig:Button href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number - 1 }) }}" color="link" icon="fast-backward" tooltip :disabled="step_number === 1">
+                    {{ 'tutorial.view.steps.prev'|trans }}
+                </twig:Button>
             {% endif %}
 
-            <button class="btn btn-link disabled tutorial-big-badges">
-                <i class="fas fa-fw fa-shoe-prints"></i>
-                <br />
+            <twig:Button color="link" disabled class="text-decoration-none">
+                {{ ux_icon('shoe-prints') }}
+                <br>
                 {{ step_number }} / {{ tutorial.steps|length }}
-            </button>
+            </twig:Button>
 
             {% if tutorial.steps|length > 1 %}
-                {% if step_number != tutorial.steps|length %}
-                    <a href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number + 1 }) }}" data-bs-title="{{ 'tutorial.view.steps.next'|trans }}" data-bs-toggle="tooltip"><i class="fas fa-fast-forward tutorial-big-badges"></i></a>
-                {% else %}
-                    <i class="fas fa-fast-forward tutorial-big-badges text-muted" data-bs-title="{{ 'tutorial.view.steps.next'|trans }}" data-bs-toggle="tooltip"></i>
-                {% endif %}
+                <twig:Button href="{{ path('app_tutorial_view', { id: tutorial.id, stepNumber: step_number + 1 }) }}" color="link" icon="fast-forward" tooltip :disabled="step_number === tutorial.steps|length">
+                    {{ 'tutorial.view.steps.next'|trans }}
+                </twig:Button>
             {% endif %}
         </h3>
 

@@ -27,14 +27,14 @@
                         <td>{{ category.slug }}</td>
                         <td>{{ category.weight }}</td>
                         <td class="text-end">
-                            <div class="btn-group btn-group-sm" role="group">
+                            <twig:ButtonGroup size="sm">
                                 <twig:Button href="{{ path('app_category_update', { id: category.id }) }}" color="secondary" icon="pencil">
                                     {{ 'datalist.actions.update'|trans }}
                                 </twig:Button>
                                 <twig:Button href="{{ path('app_category_delete', { id: category.id }) }}" color="danger" icon="trash" modal>
                                     {{ 'datalist.actions.delete'|trans }}
                                 </twig:Button>
-                            </div>
+                            </twig:ButtonGroup>
                         </td>
                     </tr>
                 {% endfor %}
