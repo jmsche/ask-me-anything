@@ -5,49 +5,43 @@
 
     <p>
         {% if from_search is not empty %}
-            <a href="{{ path('app_default_search', { q: from_search }) }}" class="btn btn-secondary">
-                <i class="fas fa-fw fa-arrow-left"></i>
+            <twig:Button href="{{ path('app_default_search', { q: from_search }) }}" color="secondary" icon="arrow-left">
                 {{ from_search }}
-            </a>
+            </twig:Button>
         {% elseif from_category is not empty %}
-            <a href="{{ path('app_category_view', { slug: from_category }) }}" class="btn btn-secondary">
-                <i class="fas fa-fw fa-arrow-left"></i>
+            <twig:Button href="{{ path('app_category_view', { slug: from_category }) }}" color="secondary" icon="arrow-left">
                 {{ tutorial.category.name }}
-            </a>
+            </twig:Button>
         {% endif %}
 
         {% if can_edit %}
-            <a href="{{ path('app_tutorial_delete', { id: tutorial.id }) }}" class="btn btn-danger float-end" {{ stimulus_controller('modal') }}>
-                <i class="fas fa-fw fa-trash"></i>
+            <twig:Button href="{{ path('app_tutorial_delete', { id: tutorial.id }) }}" color="danger" class="float-end" icon="trash" modal>
                 {{ 'datalist.actions.delete'|trans }}
-            </a>
-            <a href="{{ path('app_tutorial_update', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
-                <i class="fas fa-fw fa-pencil-alt"></i>
+            </twig:Button>
+
+            <twig:Button href="{{ path('app_tutorial_update', { id: tutorial.id }) }}" color="secondary" class="float-end me-1" icon="pencil">
                 {{ 'datalist.actions.update'|trans }}
-            </a>
+            </twig:Button>
+
             {% if tutorial.locked %}
-                <a href="{{ path('app_tutorial_unlock', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
-                    <i class="fas fa-fw fa-lock-open"></i>
-                    Déverrouiller
-                </a>
+                <twig:Button href="{{ path('app_tutorial_unlock', { id: tutorial.id }) }}" color="secondary" class="float-end me-1" icon="lock-open">
+                    {{ 'tutorial.view.unlock'|trans }}
+                </twig:Button>
             {% else %}
-                <a href="{{ path('app_tutorial_lock', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
-                    <i class="fas fa-fw fa-lock"></i>
-                    Verrouiller
-                </a>
+                <twig:Button href="{{ path('app_tutorial_lock', { id: tutorial.id }) }}" color="secondary" class="float-end me-1" icon="lock">
+                    {{ 'tutorial.view.lock'|trans }}
+                </twig:Button>
             {% endif %}
 
             {% if is_granted('ROLE_SUPER_ADMIN') %}
                 {% if tutorial.visible %}
-                    <a href="{{ path('app_tutorial_set_invisible', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
-                        <i class="fas fa-fw fa-eye-slash"></i>
-                        Rendre invisible
-                    </a>
+                    <twig:Button href="{{ path('app_tutorial_set_invisible', { id: tutorial.id }) }}" color="secondary" class="float-end me-1" icon="eye-slash">
+                        {{ 'tutorial.view.set_invisible'|trans }}
+                    </twig:Button>
                 {% else %}
-                    <a href="{{ path('app_tutorial_set_visible', { id: tutorial.id }) }}" class="btn btn-secondary float-end me-1">
-                        <i class="fas fa-fw fa-eye"></i>
-                        Rendre visible
-                    </a>
+                    <twig:Button href="{{ path('app_tutorial_set_visible', { id: tutorial.id }) }}" color="secondary" class="float-end me-1" icon="eye">
+                        {{ 'tutorial.view.set_visible'|trans }}
+                    </twig:Button>
                 {% endif %}
             {% endif %}
         {% endif %}
@@ -57,13 +51,13 @@
 
     <p class="text-end mt-3">
         <span class="badge text-bg-secondary tutorial-big-badges">
-            <i class="fas fa-fw fa-lock{{ not tutorial.locked ? '-open' }}"></i>
+            {{ ux_icon(tutorial.locked ? 'lock' : 'lock-open', { class: 'icon me-1' }) }}
             {{ "tutorial.view.#{tutorial.locked ? 'locked' : 'unlocked'}"|trans }}
         </span>
 
         {% if not tutorial.visible %}
             <span class="badge text-bg-secondary me-1 tutorial-big-badges">
-                <i class="fas fa-fw fa-eye-slash"></i>
+                {{ ux_icon('eye-slash', { class: 'icon me-1' }) }}
                 {{ 'tutorial.view.invisible'|trans }}
             </span>
         {% endif %}
@@ -74,9 +68,9 @@
 
     <p class="text-center">
         {% if can_edit %}
-            <a href="{{ path('app_step_create', { id: tutorial.id }) }}" class="btn btn-success" data-bs-title="{{ 'tutorial.view.steps.add'|trans }}" data-bs-toggle="tooltip">
-                <i class="fas fa-fw fa-plus"></i>
-            </a>
+            <twig:Button href="{{ path('app_step_create', { id: tutorial.id }) }}" color="success" icon="plus" tooltip>
+                {{ 'tutorial.view.steps.add'|trans }}
+            </twig:Button>
 
             {% if step is not null %}
                 {% if tutorial.steps|length > 1 %}

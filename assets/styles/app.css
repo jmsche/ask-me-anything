@@ -16,3 +16,11 @@
     max-width: 100% !important;
     height: auto;
 }
+
+.icon {
+    vertical-align: -0.125em;
+}
+
+.btn-group-sm .icon {
+    vertical-align: -0.175em;
+}

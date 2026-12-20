@@ -5,7 +5,7 @@
     <h1 class="mb-4">{{ 'contact.navigation_label'|trans }}</h1>
 
     {% if messages|length > 0 %}
-        <table class="table table-striped table-hover">
+        <table class="table table-striped table-hover align-middle">
             <thead>
                 <tr>
                     <th>{{ 'contact.index.status.label'|trans }}</th>
@@ -18,10 +18,11 @@
                 {% for message in messages %}
                     <tr>
                         <td>
-                            <i class="fas fa-fw {{ message.read ? 'fa-check text-success' : 'fa-times text-danger' }}"></i>
                             {% if message.read %}
+                                {{ ux_icon('check', { class: 'icon text-success' }) }}
                                 {{ 'contact.index.status.read'|trans }}
                             {% else %}
+                                {{ ux_icon('xmark', { class: 'icon text-danger' }) }}
                                 {{ 'contact.index.status.unread'|trans }}
                             {% endif %}
                         </td>
@@ -29,14 +30,12 @@
                         <td>{{ message.createdOn|date('d/m/Y H:i') }}</td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm" role="group">
-                                <a href="{{ path('app_contact_view', { id: message.id }) }}" class="btn btn-secondary">
-                                    <i class="fas fa-fw fa-eye"></i>
+                                <twig:Button href="{{ path('app_contact_view', { id: message.id }) }}" color="secondary" icon="eye">
                                     {{ 'datalist.actions.view'|trans }}
-                                </a>
-                                <a href="{{ path('app_contact_delete', { id: message.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }}>
-                                    <i class="fas fa-fw fa-trash"></i>
+                                </twig:Button>
+                                <twig:Button href="{{ path('app_contact_delete', { id: message.id }) }}" color="danger" icon="trash" modal>
                                     {{ 'datalist.actions.delete'|trans }}
-                                </a>
+                                </twig:Button>
                             </div>
                         </td>
                     </tr>

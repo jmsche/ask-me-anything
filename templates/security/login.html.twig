@@ -8,7 +8,7 @@
         <div class="card-body">
             {% if error %}
                 <div class="alert alert-danger">
-                    <i class="fas fa-ban fa-fw"></i>
+                    {{ ux_icon('ban', { class: 'icon' }) }}
                     {{ error.messageKey|trans(error.messageData, 'security') }}
                 </div>
             {% endif %}
@@ -32,9 +32,9 @@
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
                 <div class="d-grid">
-                    <button type="submit" class="btn btn-primary" name="_login">
+                    <twig:Button type="submit" name="_login" icon="check">
                         {{ 'login.submit'|trans }}
-                    </button>
+                    </twig:Button>
                 </div>
             </form>
         </div>

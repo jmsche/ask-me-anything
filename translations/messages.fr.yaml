@@ -163,6 +163,10 @@ tutorial:
             move_prev: Déplacer à gauche
             move_next: Déplacer à droite
         no_steps: Il n'y a aucune étape disponible.
+        lock: Verrouiller
+        unlock: Déverrouiller
+        set_invisible: Rendre invisible
+        set_visible: Rendre visible
 
 user:
     navigation_label: Utilisateurs

@@ -2,15 +2,14 @@
 
 {% block body %}
 
-    <a href="{{ path('app_category_create') }}" class="btn btn-primary float-end">
-        <i class="fas fa-fw fa-plus"></i>
+    <twig:Button href="{{ path('app_category_create') }}" class="float-end" icon="plus">
         {{ 'datalist.actions.create'|trans }}
-    </a>
+    </twig:Button>
 
     <h1 class="mb-4">{{ 'category.navigation_label'|trans }}</h1>
 
     {% if categories|length > 0 %}
-        <table class="table table-striped table-hover">
+        <table class="table table-striped table-hover align-middle">
             <thead>
                 <tr>
                     <th>{{ 'category.field.icon_short'|trans }}</th>
@@ -29,14 +28,12 @@
                         <td>{{ category.weight }}</td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm" role="group">
-                                <a href="{{ path('app_category_update', { id: category.id }) }}" class="btn btn-secondary">
-                                    <i class="fas fa-fw fa-pencil-alt"></i>
+                                <twig:Button href="{{ path('app_category_update', { id: category.id }) }}" color="secondary" icon="pencil">
                                     {{ 'datalist.actions.update'|trans }}
-                                </a>
-                                <a href="{{ path('app_category_delete', { id: category.id }) }}" class="btn btn-danger" {{ stimulus_controller('modal') }}>
-                                    <i class="fas fa-fw fa-trash"></i>
+                                </twig:Button>
+                                <twig:Button href="{{ path('app_category_delete', { id: category.id }) }}" color="danger" icon="trash" modal>
                                     {{ 'datalist.actions.delete'|trans }}
-                                </a>
+                                </twig:Button>
                             </div>
                         </td>
                     </tr>

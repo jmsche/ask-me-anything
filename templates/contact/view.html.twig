@@ -21,10 +21,9 @@
     </p>
 
     <p>
-        <a href="{{ path('app_contact_index') }}" class="btn btn-secondary">
-            <i class="fas fa-fw fa-arrow-left"></i>
+        <twig:Button href="{{ path('app_contact_index') }}" color="secondary" icon="arrow-left">
             {{ 'content.back_to_list'|trans }}
-        </a>
+        </twig:Button>
     </p>
 
 {% endblock body %}

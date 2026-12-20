@@ -18,14 +18,13 @@
             <p class="text-center fw-bold">{{ tutorial.name }}</p>
         </twig:Modal:Body>
         <twig:Modal:Footer>
-            <button type="button" data-bs-dismiss="modal" class="btn btn-secondary me-auto">
-                <i class="fas fa-times fa-fw"></i>
+            <twig:Button color="secondary" data-bs-dismiss="modal" class="me-auto" icon="xmark">
                 {{ 'content.delete.cancel'|trans }}
-            </button>
-            <button type="submit" name="saveMode" class="btn btn-danger">
-                <i class="fas fa-trash-alt fa-fw"></i>
+            </twig:Button>
+
+            <twig:Button type="submit" name="saveMode" color="danger" icon="trash">
                 {{ 'content.delete.confirm'|trans }}
-            </button>
+            </twig:Button>
         </twig:Modal:Footer>
     </form>
 </twig:Modal>

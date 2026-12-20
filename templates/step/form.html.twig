@@ -1,10 +1,9 @@
 {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
     {{ form_row(form.content) }}
 
-    <p>
-        <button type="submit" class="btn btn-primary">
-            <i class="fas fa-fw fa-check"></i>
+    <div>
+        <twig:Button type="submit" icon="check">
             {{ 'content.save'|trans }}
-        </button>
-    </p>
+        </twig:Button>
+    </div>
 {{ form_end(form) }}

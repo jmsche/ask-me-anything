@@ -4,10 +4,9 @@
 {% block body %}
 
     {% if logs|length > 0 %}
-        <a href="{{ path('app_log_delete') }}" class="btn btn-danger float-end">
-            <i class="fas fa-fw fa-trash"></i>
+        <twig:Button href="{{ path('app_log_delete') }}" color="danger" class="float-end" icon="trash">
             {{ 'log.index.delete'|trans }}
-        </a>
+        </twig:Button>
     {% endif %}
 
     <h1 class="mb-5">{{ 'log.index.title'|trans }}</h1>
@@ -36,7 +35,7 @@
                             {% set device = get_user_agent_info(log.userAgent) %}
 
                             {% if device.isBot %}
-                                <i class="fas fa-fw fa-robot"></i>
+                                {{ ux_icon('robot', { class: 'icon' }) }}
                                 {{ device.botName }}
                                 {% if device.botCategory is not empty %}
                                     ({{ device.botCategory }})

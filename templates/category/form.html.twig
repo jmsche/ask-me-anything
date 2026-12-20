@@ -1,23 +1,21 @@
 {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
-    <div class="row">
-        {{ form_row(form.name, { row_attr: { class: 'col-6' } }) }}
-        {{ form_row(form.slug, { row_attr: { class: 'col-6' } }) }}
+    <div class="row mb-3">
+        {{ form_row(form.name, { row_attr: { class: 'col' } }) }}
+        {{ form_row(form.slug, { row_attr: { class: 'col' } }) }}
     </div>
 
-    <div class="row">
-        {{ form_row(form.icon, { row_attr: { class: 'col-6' } }) }}
-        {{ form_row(form.weight, { row_attr: { class: 'col-6' } }) }}
+    <div class="row mb-3">
+        {{ form_row(form.icon, { row_attr: { class: 'col' } }) }}
+        {{ form_row(form.weight, { row_attr: { class: 'col' } }) }}
     </div>
 
-    <p>
-        <button type="submit" class="btn btn-primary">
-            <i class="fas fa-fw fa-check"></i>
+    <div>
+        <twig:Button type="submit" icon="check">
             {{ 'content.save'|trans }}
-        </button>
+        </twig:Button>
 
-        <a href="{{ path('app_category_index') }}" class="btn btn-secondary">
-            <i class="fas fa-fw fa-arrow-left"></i>
+        <twig:Button href="{{ path('app_category_index') }}" color="secondary" icon="arrow-left">
             {{ 'content.back_to_list'|trans }}
-        </a>
-    </p>
+        </twig:Button>
+    </div>
 {{ form_end(form) }}
