@@ -7,6 +7,7 @@ ux_icons:
         chart-line: fa7-solid:chart-line
         check: fa7-solid:check
         circle-info: fa7-solid:circle-info
+        desktop: fa7-solid:desktop
         envelope: fa7-solid:envelope
         eye: fa7-solid:eye
         eye-slash: fa7-solid:eye-slash
@@ -17,14 +18,31 @@ ux_icons:
         key: fa7-solid:key
         lock: fa7-solid:lock
         lock-open: fa7-solid:lock-open
+        mobile: fa7-solid:mobile
         pencil: fa7-solid:pencil
         plus: fa7-solid:plus
         question: fa7-solid:question
         robot: fa7-solid:robot
         shoe-prints: fa7-solid:shoe-prints
+        tablet: fa7-solid:tablet
         trash: fa7-solid:trash
+        tv: fa7-solid:tv
         user: fa7-solid:user
         xmark: fa7-solid:xmark
+
+        # Browsers
+        chrome: fa7-brands:chrome
+        edge: fa7-brands:edge
+        firefox: fa7-brands:firefox
+        opera: fa7-brands:opera
+        safari: fa7-brands:safari
+
+        # OS
+        android: fa7-brands:android
+        apple: fa7-brands:apple
+        linux: fa7-brands:linux
+        ubuntu: fa7-brands:ubuntu
+        windows: fa7-brands:windows
 
     # Default HTML attributes to add to all icons
     default_icon_attributes:

@@ -22,7 +22,7 @@
     {% endif %}
 
     {% if icon is not null %}
-        <i class="fab fa-fw fa-{{ icon }}"></i>
+        {{ ux_icon(icon, { class: 'icon' }) }}
     {% endif %}
 {% endmacro os_icon %}
 
@@ -39,7 +39,7 @@
     {% endif %}
 
     {% if icon is not null %}
-        <i class="fas fa-fw fa-{{ icon }}"></i>
+        {{ ux_icon(icon, { class: 'icon' }) }}
     {% endif %}
 {% endmacro device_icon %}
 
@@ -53,13 +53,11 @@
         {% set icon = 'opera' %}
     {% elseif 'Safari' in browser_name %}
         {% set icon = 'safari' %}
-    {% elseif 'Internet Explorer' in browser_name %}
-        {% set icon = 'internet-explorer' %}
-    {% elseif 'Edge' in browser_name %}
+    {% elseif 'Edge' in browser_name or 'Internet Explorer' in browser_name %}
         {% set icon = 'edge' %}
     {% endif %}
 
     {% if icon is not null %}
-        <i class="fab fa-fw fa-{{ icon }}"></i>
+        {{ ux_icon(icon, { class: 'icon' }) }}
     {% endif %}
 {% endmacro browser_icon %}
